@@ -43,6 +43,12 @@ GITHUB_ICON_SVG = """<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="t
   <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
 </svg>"""
 
+LOCK_ICON_SVG = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="4" y="11" width="16" height="10" rx="3"/>
+  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+  <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+</svg>"""
+
 
 def make_styled_qr_svg(
     url: str,
@@ -141,7 +147,7 @@ YEAR = datetime.now().year
 I18N_COPY = {
     "en": {
         "meta_title": "keklist — A journal that feels",
-        "meta_desc": "Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source, offline without internet, and encrypted on your device.",
+        "meta_desc": "Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source and works offline — all notes are encrypted and stored only on your device.",
         "nav_features": "How it works",
         "nav_security": "Security",
         "nav_github": "Open Source ↗",
@@ -149,11 +155,13 @@ I18N_COPY = {
         "hero_eyebrow": "MINDFULNESS · OPEN-SOURCE · 100% OFFLINE",
         "hero_title_1": "A journal",
         "hero_title_2": "that feels.",
-        "hero_sub": "Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source, offline without internet, and encrypted only on your device.",
+        "hero_sub": "Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source and works without internet — all notes are encrypted and stored only on your device.",
         "sig_1_val": "Open-Source",
         "sig_1_lbl": "Verifiable code on GitHub",
-        "sig_2_val": "0 KB",
-        "sig_2_lbl": "Offline · encrypted on-device",
+        "sig_2_val": "Encrypted",
+        "sig_2_lbl": "Stored only on your device",
+        "lock_tag_title": "All personal notes stay on your phone",
+        "lock_tag_sub": "Encrypted & stored only on your device · works offline",
         "qr_heading": "Scan with your phone",
         "qr_ios_title": "App Store",
         "qr_ios_sub": "iPhone & iPad",
@@ -165,54 +173,54 @@ I18N_COPY = {
         # 4 Core Principles
         "principles_kicker": "FOUR CORE PRINCIPLES",
         "principles_h2": "Not another note app. A mirror for a conscious life.",
-        "p1_tag": "01 / AWARENESS",
+        "p1_tag": "01 · AWARENESS",
         "p1_title": "The breath of your life, from above",
         "p1_body": "Meditation observes a single breath. keklist lets you step back and watch the wider rhythm of your days, weeks, and years unfold in one calm canvas.",
-        "p2_tag": "02 / EMOTIONAL INTELLIGENCE",
+        "p2_tag": "02 · EMOTIONAL INTELLIGENCE",
         "p2_title": "Expand the boundaries of your mind",
         "p2_body": "Unnamed feelings run on autopilot. Naming nuanced states — across 40+ emotions and your own custom tags — turns noise into clarity and inner freedom.",
-        "p3_tag": "03 / SEARCH FOR TRUTH",
+        "p3_tag": "03 · SEARCH FOR TRUTH",
         "p3_title": "Find the real cause behind every emotion",
         "p3_body": "Go beyond surface labels. Put thoughts, photos, voice intonation, and later reflections side by side to see what truly triggered what you felt.",
-        "p4_tag": "04 / RADICAL SECURITY",
+        "p4_tag": "04 · RADICAL SECURITY",
         "p4_title": "Your data. Your device. Your responsibility.",
-        "p4_body": "Honesty requires absolute safety. Open-source, offline without internet, encrypted on your device — zero servers, zero accounts, total ownership.",
+        "p4_body": "Honesty requires absolute safety. Open-source, offline without internet — all notes are encrypted and stored only on your device.",
         # Chapters
-        "ch_rhythm_tag": "01 / AWARENESS · LONG-ARC RHYTHM",
+        "ch_rhythm_tag": "01 · AWARENESS · LONG-ARC RHYTHM",
         "ch_rhythm_title": "Step back and see the waves of your life.",
         "ch_rhythm_body": "Weeks, months, and years in calm visual cards. Spot your brightest periods, notice recurring cycles, and watch yourself evolve — like a macro-level meditation.",
-        "ch_awareness_tag": "01 / AWARENESS · LIVING CANVAS",
+        "ch_awareness_tag": "01 · AWARENESS · LIVING CANVAS",
         "ch_awareness_title": "Watch every day breathe in full context.",
         "ch_awareness_body": "Your camera roll photos and videos gently gather beside your thoughts automatically — turning fragmented moments into a living panorama you can zoom with a pinch.",
-        "ch_eq_tag": "02 / EMOTIONAL INTELLIGENCE",
+        "ch_eq_tag": "02 · EMOTIONAL INTELLIGENCE",
         "ch_eq_title": "Precision of feeling expands the mind.",
         "ch_eq_body": "Choose from 40+ distinct emotional shades — calm, inspired, proud, nostalgic, anxious — or invent your own tags with any emoji. The finer your vocabulary, the clearer your thinking.",
-        "ch_voice_tag": "02 / EMOTIONAL INTELLIGENCE · RAW SIGNAL",
+        "ch_voice_tag": "02 · EMOTIONAL INTELLIGENCE · RAW SIGNAL",
         "ch_voice_title": "Say it aloud. Film a circle.",
         "ch_voice_body": "Typing filters and edits what you really feel. Hold to record unfiltered voice intonation or a quick video circle — capturing honest truth before your mind rationalizes it.",
-        "ch_truth_tag": "03 / SEARCH FOR TRUTH · ROOT CAUSES",
+        "ch_truth_tag": "03 · SEARCH FOR TRUTH · ROOT CAUSES",
         "ch_truth_title": "Return to any day — and ask why it really happened.",
         "ch_truth_body": "Scroll across years, search by emotion or keyword, and attach threaded reflections weeks later. Perspective turns raw emotion into genuine insight about your true triggers.",
-        "ch_desktop_tag": "03 / DEEP REFLECTION · PHONE AS SERVER",
+        "ch_desktop_tag": "03 · DEEP REFLECTION · PHONE AS SERVER",
         "ch_desktop_title": "Think deeply on a full keyboard. Your phone stays the server.",
         "ch_desktop_body": "Turn on local Wi-Fi access and open keklist full-screen in your laptop browser — or write on iPad. Deep long-form inquiry with zero cloud servers in between.",
         # Security Section
-        "sec_vault_kicker": "04 / RADICAL SECURITY & OWNERSHIP",
+        "sec_vault_kicker": "04 · RADICAL SECURITY & OWNERSHIP",
         "sec_vault_title": "Only absolute safety lets you be completely honest.",
-        "sec_vault_body": "You cannot search for inner truth if a corporation sits between you and your diary. keklist is engineered so nobody — not even its creator — can ever read a single word.",
+        "sec_vault_body": "You cannot search for inner truth if a corporation sits between you and your diary. All notes are encrypted and stored only on your device — nobody, not even its creator, can read a single word.",
         "sec_github_btn": "Inspect source on GitHub ↗",
         "sec_p1_title": "Open-Source Code",
         "sec_p1_body": "The source code is public on GitHub. Don’t take promises on faith — verify yourself that nothing ever leaves your device.",
         "sec_p2_title": "100% Offline · No Internet",
         "sec_p2_body": "Works completely autonomously even in airplane mode. No accounts, no cloud sync, no hidden telemetry on your thoughts.",
         "sec_p3_title": "Encrypted on Your Device",
-        "sec_p3_body": "Your memories live locally in protected on-device storage — sealed behind your phone’s own hardware security.",
+        "sec_p3_body": "All notes are encrypted and stored locally only on your phone — sealed behind your device’s own hardware security.",
         "sec_p4_title": "Your Data, Your Responsibility",
         "sec_p4_body": "True sovereignty means full control. Export or import your entire archive anytime — you decide where backups live.",
         # Closing CTA
         "cta_eyebrow": "FREE · OPEN-SOURCE · ZERO ACCOUNTS",
         "cta_title": "Step back. Breathe. Know yourself.",
-        "cta_sub": "Point your phone camera at a code to install keklist — private, encrypted, and yours from the very first tap.",
+        "cta_sub": "Point your phone camera at a code to install keklist — all notes are encrypted and stored only on your device from the very first tap.",
         "footer_github": "Open Source (GitHub)",
         "footer_privacy": "Privacy Policy",
         "footer_terms": "Terms of Use",
@@ -220,7 +228,7 @@ I18N_COPY = {
     },
     "ru": {
         "meta_title": "keklist — Дневник, который чувствует",
-        "meta_desc": "Помогает видеть дыхание своей жизни со стороны, называть эмоции и находить их истинные причины. Открытый код, без интернета и зашифровано только на вашем телефоне.",
+        "meta_desc": "Помогает видеть дыхание своей жизни со стороны, называть эмоции и находить их истинные причины. Открытый код и работа без интернета — все заметки зашифрованы и хранятся только на вашем устройстве.",
         "nav_features": "Как это работает",
         "nav_security": "Безопасность",
         "nav_github": "Open Source ↗",
@@ -228,11 +236,13 @@ I18N_COPY = {
         "hero_eyebrow": "ОСОЗНАННОСТЬ · OPEN-SOURCE · 100% ОФЛАЙН",
         "hero_title_1": "Дневник,",
         "hero_title_2": "который чувствует.",
-        "hero_sub": "Помогает видеть дыхание своей жизни со стороны, называть эмоции и находить их истинные причины. Открытый код, без интернета и зашифровано только на вашем телефоне.",
+        "hero_sub": "Помогает видеть дыхание своей жизни со стороны, называть эмоции и находить их истинные причины. Открытый код и работа без интернета — все заметки зашифрованы и хранятся только на вашем устройстве.",
         "sig_1_val": "Open-Source",
         "sig_1_lbl": "Открытый код на GitHub",
-        "sig_2_val": "0 КБ",
-        "sig_2_lbl": "Без интернета · шифрование на устройстве",
+        "sig_2_val": "Зашифровано",
+        "sig_2_lbl": "Хранится только на устройстве",
+        "lock_tag_title": "Все личные заметки остаются в телефоне",
+        "lock_tag_sub": "Зашифрованы и хранятся только на устройстве · без интернета",
         "qr_heading": "Наведите камеру телефона",
         "qr_ios_title": "App Store",
         "qr_ios_sub": "iPhone и iPad",
@@ -244,54 +254,54 @@ I18N_COPY = {
         # 4 Core Principles
         "principles_kicker": "ЧЕТЫРЕ ПРИНЦИПА KEKLIST",
         "principles_h2": "Не просто заметки. Зеркало осознанной жизни.",
-        "p1_tag": "01 / ОСОЗНАННОСТЬ",
+        "p1_tag": "01 · ОСОЗНАННОСТЬ",
         "p1_title": "Дыхание вашей жизни со стороны",
         "p1_body": "Медитация учит наблюдать вдох и выдох в моменте. keklist даёт тот же ясный взгляд со стороны, но глобальнее — на ритм ваших дней, недель и лет.",
-        "p2_tag": "02 / ЭМОЦИОНАЛЬНЫЙ ИНТЕЛЛЕКТ",
+        "p2_tag": "02 · ЭМОЦИОНАЛЬНЫЙ ИНТЕЛЛЕКТ",
         "p2_title": "Расширяет границы разума",
         "p2_body": "Неназванные чувства управляют вами на автопилоте. Точный словарь из 40+ состояний и личные теги превращают внутренний шум в ясность и свободу выбора.",
-        "p3_tag": "03 / ПОИСК ИСТИНЫ",
+        "p3_tag": "03 · ПОИСК ИСТИНЫ",
         "p3_title": "Истинные причины появления эмоций",
         "p3_body": "Важно не просто отметить состояние, а понять, откуда оно пришло. Мысли, фото, интонация голоса и рефлексии спустя время открывают настоящие триггеры.",
-        "p4_tag": "04 / БЕЗОПАСНОСТЬ",
+        "p4_tag": "04 · БЕЗОПАСНОСТЬ",
         "p4_title": "Ваши данные — ваша ответственность",
-        "p4_body": "Быть до конца честным с собой можно только в полной безопасности. Открытый код, работа без интернета, шифрование на устройстве и ноль облаков.",
+        "p4_body": "Быть до конца честным с собой можно только в полной безопасности. Открытый код, работа без интернета — все заметки зашифрованы и хранятся только на устройстве.",
         # Chapters
-        "ch_rhythm_tag": "01 / ОСОЗНАННОСТЬ · ГЛОБАЛЬНЫЙ РИТМ",
+        "ch_rhythm_tag": "01 · ОСОЗНАННОСТЬ · ГЛОБАЛЬНЫЙ РИТМ",
         "ch_rhythm_title": "Медитация масштабом в месяцы и годы.",
         "ch_rhythm_body": "Недели, месяцы и годы в спокойных карточках профиля. Наблюдайте волны состояний, находите самые светлые периоды и замечайте то, что ускользает в суете одного дня.",
-        "ch_awareness_tag": "01 / ОСОЗНАННОСТЬ · ЦЕЛЬНЫЙ ВЗГЛЯД",
+        "ch_awareness_tag": "01 · ОСОЗНАННОСТЬ · ЦЕЛЬНЫЙ ВЗГЛЯД",
         "ch_awareness_title": "Увидьте, как дышит каждый ваш день.",
         "ch_awareness_body": "Фото и видео из галереи сами бережно собираются рядом с вашими мыслями. Вся картина дня перед глазами — меняйте масштаб щипком, от плотного обзора до одной детали.",
-        "ch_eq_tag": "02 / ЭМОЦИОНАЛЬНЫЙ ИНТЕЛЛЕКТ",
+        "ch_eq_tag": "02 · ЭМОЦИОНАЛЬНЫЙ ИНТЕЛЛЕКТ",
         "ch_eq_title": "Точное имя чувства расширяет разум.",
         "ch_eq_body": "Более 40 оттенков состояний — спокойствие, вдохновение, гордость, ностальгия, тревога — плюс любые ваши личные эмоции с эмодзи. Чем точнее вы называете чувство, тем глубже понимаете себя.",
-        "ch_voice_tag": "02 / ЭМОЦИОНАЛЬНЫЙ ИНТЕЛЛЕКТ · БЕЗ ФИЛЬТРОВ",
+        "ch_voice_tag": "02 · ЭМОЦИОНАЛЬНЫЙ ИНТЕЛЛЕКТ · БЕЗ ФИЛЬТРОВ",
         "ch_voice_title": "Скажите голосом. Снимите кружок.",
         "ch_voice_body": "Когда мы печатаем, разум успевает приукрасить правду. Удерживайте кнопку, чтобы записать живой голос или видеокружок — сохранить настоящую интонацию до того, как включится самоцензура.",
-        "ch_truth_tag": "03 / ПОИСК ИСТИНЫ · ПЕРВОПРИЧИНЫ",
+        "ch_truth_tag": "03 · ПОИСК ИСТИНЫ · ПЕРВОПРИЧИНЫ",
         "ch_truth_title": "Вернитесь в любой день и найдите настоящую причину.",
         "ch_truth_body": "Листайте бесконечный календарь, ищите по эмоциям и словам и добавляйте рефлексии к прошлым записям. Взгляд спустя недели показывает, что на самом деле запускает ваши состояния.",
-        "ch_desktop_tag": "03 / ГЛУБОКИЙ РАЗБОР · ТЕЛЕФОН КАК СЕРВЕР",
+        "ch_desktop_tag": "03 · ГЛУБОКИЙ РАЗБОР · ТЕЛЕФОН КАК СЕРВЕР",
         "ch_desktop_title": "Размышляйте с ноутбука — сервер остаётся в телефоне.",
         "ch_desktop_body": "Включите локальный доступ по Wi‑Fi и откройте keklist во весь экран в браузере или на iPad. Комфорт большой клавиатуры для глубоких текстов — и всё ещё ноль чужих серверов.",
         # Security Section
-        "sec_vault_kicker": "04 / АБСОЛЮТНАЯ БЕЗОПАСНОСТЬ",
+        "sec_vault_kicker": "04 · АБСОЛЮТНАЯ БЕЗОПАСНОСТЬ",
         "sec_vault_title": "Супер-безопасно. Потому что иначе не быть честным.",
-        "sec_vault_body": "Невозможно искать истину о себе, если между вами и дневником стоит чужое облако. Архитектура keklist устроена так, что к вашим мыслям физически нет доступа ни у кого, кроме вас.",
+        "sec_vault_body": "Невозможно искать истину о себе, если между вами и дневником стоит чужое облако. Все заметки зашифрованы и хранятся только на вашем устройстве — к ним физически нет доступа ни у кого, кроме вас.",
         "sec_github_btn": "Проверить код на GitHub ↗",
         "sec_p1_title": "Открытый код (Open-Source)",
         "sec_p1_body": "Исходный код открыт на GitHub. Не нужно верить на слово — любой может проверить, что приложение ничего никуда не отправляет.",
         "sec_p2_title": "Без интернета · 100% офлайн",
         "sec_p2_body": "Работает полностью автономно даже в авиарежиме. Никаких аккаунтов, облачных баз и скрытой синхронизации.",
         "sec_p3_title": "Зашифровано на устройстве",
-        "sec_p3_body": "Ваши записи хранятся и шифруются локально прямо на вашем телефоне — под защитой вашего устройства.",
+        "sec_p3_body": "Все личные заметки зашифрованы и хранятся локально только на вашем телефоне — под защитой вашего устройства.",
         "sec_p4_title": "Ваши данные — ваша ответственность",
         "sec_p4_body": "Полный суверенитет без привязки к сервису: открытый экспорт и импорт архива в любой момент. Только вы решаете, где хранить копии.",
         # Closing CTA
         "cta_eyebrow": "БЕСПЛАТНО · OPEN-SOURCE · БЕЗ АККАУНТОВ",
         "cta_title": "Взгляните на жизнь со стороны.",
-        "cta_sub": "Наведите камеру телефона на QR-код, чтобы установить keklist — полностью офлайн, зашифровано и только на вашем устройстве.",
+        "cta_sub": "Наведите камеру телефона на QR-код, чтобы установить keklist — все заметки зашифрованы и хранятся только на вашем устройстве.",
         "footer_github": "Открытый код (GitHub)",
         "footer_privacy": "Политика конфиденциальности",
         "footer_terms": "Условия использования",
@@ -311,7 +321,7 @@ def build_html() -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>keklist — A journal that feels</title>
-  <meta name="description" content="Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source, offline without internet, and encrypted on your device." />
+  <meta name="description" content="Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source and works offline — all notes are encrypted and stored only on your device." />
   <meta name="theme-color" content="#050508" />
   <link rel="canonical" href="{SITE_URL}" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -322,18 +332,18 @@ def build_html() -> str:
   <meta property="og:url" content="{SITE_URL}" />
   <meta property="og:site_name" content="keklist" />
   <meta property="og:title" content="keklist — A journal that feels" />
-  <meta property="og:description" content="Mindfulness zoomed out to your whole life. Emotional intelligence, root causes of feelings, open-source &amp; 100% offline." />
+  <meta property="og:description" content="Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source and works offline — all notes are encrypted and stored only on your device." />
   <meta property="og:image" content="{SITE_URL}assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="keklist — A journal that feels" />
-  <meta name="twitter:description" content="Step back to see the breath of your life. Open-source, offline without internet, encrypted on your device." />
+  <meta name="twitter:description" content="Open-source and works offline — all notes are encrypted and stored only on your device." />
   <meta name="twitter:image" content="{SITE_URL}assets/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Onest:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
 
@@ -348,6 +358,7 @@ def build_html() -> str:
       --emerald: #34D399;
       --rose: #FB7185;
       --amber: #FBBF24;
+      --label-font: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
     }}
 
     html {{ scroll-behavior: smooth; overflow-x: clip; }}
@@ -360,7 +371,7 @@ def build_html() -> str:
       overflow-x: clip;
     }}
     h1, h2, h3, h4 {{ font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
+    .label-font {{ font-family: var(--label-font); }}
 
     .wrap {{ max-width: 1220px; margin: 0 auto; padding: 0 28px; }}
 
@@ -435,7 +446,7 @@ def build_html() -> str:
       border: none;
       background: transparent;
       color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--label-font);
       font-size: 11px;
       font-weight: 700;
       padding: 5px 9px;
@@ -459,12 +470,12 @@ def build_html() -> str:
 
     /* ── Asymmetric Split Hero ──────────────────────────────────────── */
     .hero {{
-      padding: 52px 0 74px;
+      padding: 48px 0 72px;
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }}
     .hero-grid {{
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       gap: 48px;
       align-items: center;
     }}
@@ -473,14 +484,15 @@ def build_html() -> str:
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: rgba(52, 211, 153, 0.10);
       border: 1px solid rgba(52, 211, 153, 0.30);
       color: #6EE7B7;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-family: var(--label-font);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
       margin-bottom: 20px;
       max-width: 100%;
     }}
@@ -522,15 +534,15 @@ def build_html() -> str:
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 10px;
       background: rgba(255,255,255,0.045);
       border: 1px solid rgba(255,255,255,0.09);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 500;
       color: rgba(246,246,250,0.88);
     }}
-    .signal-chip b {{ font-family: 'JetBrains Mono', monospace; color: #6EE7B7; }}
+    .signal-chip b {{ font-family: var(--label-font); font-weight: 700; color: #6EE7B7; }}
     .signal-chip--v b {{ color: #C4B5FD; }}
 
     /* Desktop Sculpted QR Bar */
@@ -555,11 +567,11 @@ def build_html() -> str:
       font-size: 11.5px;
     }}
     .qr-bar-head .k {{
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-family: var(--label-font);
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.86);
+      color: rgba(255,255,255,0.88);
     }}
     .qr-bar-head .h {{ color: var(--muted); }}
     .qr-bar-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
@@ -598,9 +610,9 @@ def build_html() -> str:
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
+      font-family: var(--label-font);
+      font-size: 11px;
+      font-weight: 600;
       color: #C4B5FD;
       margin-bottom: 5px;
     }}
@@ -630,13 +642,19 @@ def build_html() -> str:
       border: 1px solid var(--border-hi);
     }}
 
-    /* Hero Dual-Device Fan */
+    /* Hero Dual-Device Fan + Non-Overlapping Lock Tag Docked Below */
+    .hero-visual-col {{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }}
     .hero-devices {{
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 610px;
+      width: 100%;
     }}
     .hero-orb {{
       position: absolute;
@@ -648,9 +666,9 @@ def build_html() -> str:
       z-index: 0;
     }}
     .phone {{
-      width: 298px;
-      border-radius: 48px;
-      padding: 10px;
+      width: 288px;
+      border-radius: 46px;
+      padding: 9px;
       background: linear-gradient(155deg, rgba(255,255,255,0.24), rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.14));
       box-shadow: 0 36px 90px rgba(0,0,0,0.82);
       position: relative;
@@ -658,20 +676,20 @@ def build_html() -> str:
     }}
     .phone--secondary {{
       position: absolute;
-      width: 238px;
-      right: 4px;
-      bottom: 24px;
+      width: 230px;
+      right: 12px;
+      bottom: 18px;
       z-index: 2;
       transform: rotate(7deg);
-      opacity: 0.92;
-      border-radius: 40px;
+      opacity: 0.94;
+      border-radius: 38px;
       padding: 8px;
       box-shadow: 0 28px 70px rgba(0,0,0,0.75);
     }}
-    .phone--secondary .phone-inner {{ border-radius: 33px; }}
-    .phone--main {{ transform: translateX(-34px) rotate(-1.5deg); }}
+    .phone--secondary .phone-inner {{ border-radius: 31px; }}
+    .phone--main {{ transform: translateX(-36px) rotate(-1.5deg); }}
     .phone-inner {{
-      border-radius: 39px;
+      border-radius: 38px;
       overflow: hidden;
       background: #000;
       aspect-ratio: 9 / 19.45;
@@ -683,6 +701,54 @@ def build_html() -> str:
       display: block;
     }}
 
+    /* Clean Privacy Lock Tag with Padlock Perched on Top Edge — Zero Screen Overlap */
+    .lock-tag {{
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 410px;
+      padding: 16px 20px 15px 22px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 26, 23, 0.86), rgba(10, 14, 16, 0.82));
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.52),
+        0 0 30px rgba(52, 211, 153, 0.12),
+        0 1px 0 rgba(255, 255, 255, 0.10) inset;
+    }}
+    .lock-badge {{
+      position: absolute;
+      top: -17px;
+      left: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #34D399, #059669);
+      color: #04130D;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(52, 211, 153, 0.44), 0 0 0 3px #050508;
+    }}
+    .lock-badge svg {{ width: 17px; height: 17px; }}
+    .lock-tag-title {{
+      margin-top: 4px;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #F3FFF9;
+      letter-spacing: -0.015em;
+    }}
+    .lock-tag-sub {{
+      margin-top: 3px;
+      font-family: var(--label-font);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(167, 243, 208, 0.82);
+    }}
+
     /* ── 4 Core Principles Grid ─────────────────────────────────────── */
     .principles-section {{
       padding: 88px 0;
@@ -690,10 +756,10 @@ def build_html() -> str:
     }}
     .sec-head {{ max-width: 720px; margin-bottom: 44px; }}
     .sec-kicker {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-family: var(--label-font);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #A78BFA;
       margin-bottom: 12px;
@@ -729,10 +795,11 @@ def build_html() -> str:
       opacity: 0.85;
     }}
     .p-tag {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-family: var(--label-font);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
       color: var(--p-accent, #A78BFA);
     }}
     .p-title {{ font-size: 19px; font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; }}
@@ -753,9 +820,9 @@ def build_html() -> str:
     .chapter--flip .chapter-copy {{ order: 2; }}
     .chapter--flip .chapter-visual {{ order: 1; }}
     .chapter-kicker {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-family: var(--label-font);
+      font-size: 12px;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 14px;
@@ -839,9 +906,11 @@ def build_html() -> str:
       border: 1px solid rgba(52, 211, 153, 0.22);
     }}
     .proof-num {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
+      font-family: var(--label-font);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
       color: #34D399;
       margin-bottom: 10px;
     }}
@@ -890,18 +959,19 @@ def build_html() -> str:
       .chapter--flip .chapter-visual {{ order: 2; }}
       .phone--secondary {{ display: none; }}
       .phone--main {{ transform: none; }}
-      .hero-devices {{ min-height: auto; }}
       .principles-grid, .sec-proof-grid {{ grid-template-columns: repeat(2, 1fr); }}
     }}
     @media (max-width: 780px) {{
       .nav-links {{ display: none; }}
       .nav-cta {{ padding: 7px 13px; font-size: 12px; }}
+      .hero-pill {{ font-size: 9.8px; letter-spacing: 0.04em; padding: 5px 11px; }}
       .qr-bar-desktop {{ display: none; }}
       .mobile-ctas {{ display: flex; width: 100%; }}
       .wrap {{ padding: 0 18px; }}
       .hero {{ padding: 34px 0 54px; }}
       .hero-sub {{ font-size: 15.5px; }}
       .phone {{ width: 272px; }}
+      .lock-tag {{ max-width: 310px; }}
       .principles-grid, .sec-proof-grid {{ grid-template-columns: 1fr; }}
       .chapter, .principles-section, .security-section {{ padding: 56px 0; }}
     }}
@@ -935,7 +1005,7 @@ def build_html() -> str:
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="hero-pill mono">
+        <div class="hero-pill">
           <span class="live-dot"></span>
           <span data-i18n="hero_eyebrow">MINDFULNESS · OPEN-SOURCE · 100% OFFLINE</span>
         </div>
@@ -944,12 +1014,12 @@ def build_html() -> str:
           <span class="grad" data-i18n="hero_title_2">that feels.</span>
         </h1>
         <p class="hero-sub" data-i18n="hero_sub">
-          Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source, offline without internet, and encrypted only on your device.
+          Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source and works without internet — all notes are encrypted and stored only on your device.
         </p>
 
         <div class="signal-row">
           <span class="signal-chip"><b data-i18n="sig_1_val">Open-Source</b> <span data-i18n="sig_1_lbl">Verifiable code on GitHub</span></span>
-          <span class="signal-chip signal-chip--v"><b data-i18n="sig_2_val">0 KB</b> <span data-i18n="sig_2_lbl">Offline · encrypted on-device</span></span>
+          <span class="signal-chip signal-chip--v"><b data-i18n="sig_2_val">Encrypted</b> <span data-i18n="sig_2_lbl">Stored only on your device</span></span>
         </div>
 
         <!-- Desktop Sculpted QR Bar -->
@@ -993,18 +1063,26 @@ def build_html() -> str:
         </div>
       </div>
 
-      <!-- Dual-Device Fan -->
-      <div class="hero-devices">
-        <div class="hero-orb" aria-hidden="true"></div>
-        <div class="phone phone--main">
-          <div class="phone-inner">
-            <img data-day-screen src="assets/screens/day_en.webp" alt="keklist living diary" fetchpriority="high" />
+      <!-- Dual-Device Fan + Non-Overlapping Lock Tag -->
+      <div class="hero-visual-col">
+        <div class="hero-devices">
+          <div class="hero-orb" aria-hidden="true"></div>
+          <div class="phone phone--main">
+            <div class="phone-inner">
+              <img data-day-screen src="assets/screens/day_en.webp" alt="keklist living diary" fetchpriority="high" />
+            </div>
+          </div>
+          <div class="phone phone--secondary" aria-hidden="true">
+            <div class="phone-inner">
+              <img src="assets/screens/emotions.webp" alt="" />
+            </div>
           </div>
         </div>
-        <div class="phone phone--secondary" aria-hidden="true">
-          <div class="phone-inner">
-            <img src="assets/screens/insights.webp" alt="" />
-          </div>
+
+        <div class="lock-tag">
+          <span class="lock-badge">{LOCK_ICON_SVG}</span>
+          <div class="lock-tag-title" data-i18n="lock_tag_title">All personal notes stay on your phone</div>
+          <div class="lock-tag-sub" data-i18n="lock_tag_sub">Encrypted &amp; stored only on your device · works offline</div>
         </div>
       </div>
     </div>
@@ -1019,24 +1097,24 @@ def build_html() -> str:
       </div>
       <div class="principles-grid">
         <article class="p-card" style="--p-accent: #38BDF8;">
-          <div class="p-tag" data-i18n="p1_tag">01 / AWARENESS</div>
+          <div class="p-tag" data-i18n="p1_tag">01 · AWARENESS</div>
           <h3 class="p-title" data-i18n="p1_title">The breath of your life, from above</h3>
           <p class="p-body" data-i18n="p1_body">Meditation observes a single breath. keklist lets you step back and watch the wider rhythm of your days, weeks, and years unfold in one calm canvas.</p>
         </article>
         <article class="p-card" style="--p-accent: #A78BFA;">
-          <div class="p-tag" data-i18n="p2_tag">02 / EMOTIONAL INTELLIGENCE</div>
+          <div class="p-tag" data-i18n="p2_tag">02 · EMOTIONAL INTELLIGENCE</div>
           <h3 class="p-title" data-i18n="p2_title">Expand the boundaries of your mind</h3>
           <p class="p-body" data-i18n="p2_body">Unnamed feelings run on autopilot. Naming nuanced states — across 40+ emotions and your own custom tags — turns noise into clarity and inner freedom.</p>
         </article>
         <article class="p-card" style="--p-accent: #FBBF24;">
-          <div class="p-tag" data-i18n="p3_tag">03 / SEARCH FOR TRUTH</div>
+          <div class="p-tag" data-i18n="p3_tag">03 · SEARCH FOR TRUTH</div>
           <h3 class="p-title" data-i18n="p3_title">Find the real cause behind every emotion</h3>
           <p class="p-body" data-i18n="p3_body">Go beyond surface labels. Put thoughts, photos, voice intonation, and later reflections side by side to see what truly triggered what you felt.</p>
         </article>
         <article class="p-card" style="--p-accent: #34D399;">
-          <div class="p-tag" data-i18n="p4_tag">04 / RADICAL SECURITY</div>
+          <div class="p-tag" data-i18n="p4_tag">04 · RADICAL SECURITY</div>
           <h3 class="p-title" data-i18n="p4_title">Your data. Your device. Your responsibility.</h3>
-          <p class="p-body" data-i18n="p4_body">Honesty requires absolute safety. Open-source, offline without internet, encrypted on your device — zero servers, zero accounts, total ownership.</p>
+          <p class="p-body" data-i18n="p4_body">Honesty requires absolute safety. Open-source, offline without internet — all notes are encrypted and stored only on your device.</p>
         </article>
       </div>
     </div>
@@ -1044,11 +1122,10 @@ def build_html() -> str:
 
   <!-- Spotlight Value Chapters -->
   <main id="chapters">
-    <!-- 01 Awareness: Long-Arc Rhythm -->
     <section class="chapter" style="--accent: #38BDF8; --stage-glow: rgba(56, 189, 248, 0.18);">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <div class="chapter-kicker" data-i18n="ch_rhythm_tag">01 / AWARENESS · LONG-ARC RHYTHM</div>
+          <div class="chapter-kicker" data-i18n="ch_rhythm_tag">01 · AWARENESS · LONG-ARC RHYTHM</div>
           <h2 class="chapter-h2" data-i18n="ch_rhythm_title">Step back and see the waves of your life.</h2>
           <p class="chapter-p" data-i18n="ch_rhythm_body">Weeks, months, and years in calm visual cards. Spot your brightest periods, notice recurring cycles, and watch yourself evolve — like a macro-level meditation.</p>
         </div>
@@ -1066,11 +1143,10 @@ def build_html() -> str:
       </div>
     </section>
 
-    <!-- 01 Awareness: Living Canvas / Auto Gallery -->
     <section class="chapter chapter--flip" style="--accent: #34D399; --stage-glow: rgba(52, 211, 153, 0.16);">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <div class="chapter-kicker" data-i18n="ch_awareness_tag">01 / AWARENESS · LIVING CANVAS</div>
+          <div class="chapter-kicker" data-i18n="ch_awareness_tag">01 · AWARENESS · LIVING CANVAS</div>
           <h2 class="chapter-h2" data-i18n="ch_awareness_title">Watch every day breathe in full context.</h2>
           <p class="chapter-p" data-i18n="ch_awareness_body">Your camera roll photos and videos gently gather beside your thoughts automatically — turning fragmented moments into a living panorama you can zoom with a pinch.</p>
         </div>
@@ -1088,11 +1164,10 @@ def build_html() -> str:
       </div>
     </section>
 
-    <!-- 02 Emotional Intelligence: Emotions Vocabulary -->
     <section class="chapter" style="--accent: #A78BFA; --stage-glow: rgba(124, 92, 255, 0.22);">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <div class="chapter-kicker" data-i18n="ch_eq_tag">02 / EMOTIONAL INTELLIGENCE</div>
+          <div class="chapter-kicker" data-i18n="ch_eq_tag">02 · EMOTIONAL INTELLIGENCE</div>
           <h2 class="chapter-h2" data-i18n="ch_eq_title">Precision of feeling expands the mind.</h2>
           <p class="chapter-p" data-i18n="ch_eq_body">Choose from 40+ distinct emotional shades — calm, inspired, proud, nostalgic, anxious — or invent your own tags with any emoji. The finer your vocabulary, the clearer your thinking.</p>
           <div class="chapter-chips">
@@ -1115,11 +1190,10 @@ def build_html() -> str:
       </div>
     </section>
 
-    <!-- 02 Emotional Intelligence: Voice & Video Circles -->
     <section class="chapter chapter--flip" style="--accent: #FB7185; --stage-glow: rgba(251, 113, 133, 0.19);">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <div class="chapter-kicker" data-i18n="ch_voice_tag">02 / EMOTIONAL INTELLIGENCE · RAW SIGNAL</div>
+          <div class="chapter-kicker" data-i18n="ch_voice_tag">02 · EMOTIONAL INTELLIGENCE · RAW SIGNAL</div>
           <h2 class="chapter-h2" data-i18n="ch_voice_title">Say it aloud. Film a circle.</h2>
           <p class="chapter-p" data-i18n="ch_voice_body">Typing filters and edits what you really feel. Hold to record unfiltered voice intonation or a quick video circle — capturing honest truth before your mind rationalizes it.</p>
         </div>
@@ -1137,11 +1211,10 @@ def build_html() -> str:
       </div>
     </section>
 
-    <!-- 03 Search for Truth: Calendar & Reflections -->
     <section class="chapter" style="--accent: #FBBF24; --stage-glow: rgba(251, 191, 36, 0.16);">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <div class="chapter-kicker" data-i18n="ch_truth_tag">03 / SEARCH FOR TRUTH · ROOT CAUSES</div>
+          <div class="chapter-kicker" data-i18n="ch_truth_tag">03 · SEARCH FOR TRUTH · ROOT CAUSES</div>
           <h2 class="chapter-h2" data-i18n="ch_truth_title">Return to any day — and ask why it really happened.</h2>
           <p class="chapter-p" data-i18n="ch_truth_body">Scroll across years, search by emotion or keyword, and attach threaded reflections weeks later. Perspective turns raw emotion into genuine insight about your true triggers.</p>
         </div>
@@ -1157,11 +1230,10 @@ def build_html() -> str:
       </div>
     </section>
 
-    <!-- 03 Deep Reflection: Laptop / iPad Mirror -->
     <section class="chapter chapter--flip" style="--accent: #38BDF8; --stage-glow: rgba(56, 189, 248, 0.17);">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <div class="chapter-kicker" data-i18n="ch_desktop_tag">03 / DEEP REFLECTION · PHONE AS SERVER</div>
+          <div class="chapter-kicker" data-i18n="ch_desktop_tag">03 · DEEP REFLECTION · PHONE AS SERVER</div>
           <h2 class="chapter-h2" data-i18n="ch_desktop_title">Think deeply on a full keyboard. Your phone stays the server.</h2>
           <p class="chapter-p" data-i18n="ch_desktop_body">Turn on local Wi-Fi access and open keklist full-screen in your laptop browser — or write on iPad. Deep long-form inquiry with zero cloud servers in between.</p>
         </div>
@@ -1180,9 +1252,9 @@ def build_html() -> str:
       <div class="wrap">
         <div class="security-top">
           <div>
-            <div class="sec-kicker" style="color: #34D399;" data-i18n="sec_vault_kicker">04 / RADICAL SECURITY &amp; OWNERSHIP</div>
+            <div class="sec-kicker" style="color: #34D399;" data-i18n="sec_vault_kicker">04 · RADICAL SECURITY &amp; OWNERSHIP</div>
             <h2 class="sec-h2" style="margin-bottom: 16px;" data-i18n="sec_vault_title">Only absolute safety lets you be completely honest.</h2>
-            <p class="chapter-p" data-i18n="sec_vault_body">You cannot search for inner truth if a corporation sits between you and your diary. keklist is engineered so nobody — not even its creator — can ever read a single word.</p>
+            <p class="chapter-p" data-i18n="sec_vault_body">You cannot search for inner truth if a corporation sits between you and your diary. All notes are encrypted and stored only on your device — nobody, not even its creator, can read a single word.</p>
             <a class="github-btn" href="{GITHUB_URL}" target="_blank" rel="noopener">
               {GITHUB_ICON_SVG}
               <span data-i18n="sec_github_btn">Inspect source on GitHub ↗</span>
@@ -1199,22 +1271,22 @@ def build_html() -> str:
 
         <div class="sec-proof-grid">
           <div class="proof-card">
-            <div class="proof-num">01 / OPEN-SOURCE</div>
+            <div class="proof-num">01 · Open-Source</div>
             <h4 data-i18n="sec_p1_title">Open-Source Code</h4>
             <p data-i18n="sec_p1_body">The source code is public on GitHub. Don’t take promises on faith — verify yourself that nothing ever leaves your device.</p>
           </div>
           <div class="proof-card">
-            <div class="proof-num">02 / 100% OFFLINE</div>
+            <div class="proof-num">02 · 100% Offline</div>
             <h4 data-i18n="sec_p2_title">100% Offline · No Internet</h4>
             <p data-i18n="sec_p2_body">Works completely autonomously even in airplane mode. No accounts, no cloud sync, no hidden telemetry on your thoughts.</p>
           </div>
           <div class="proof-card">
-            <div class="proof-num">03 / ENCRYPTED</div>
+            <div class="proof-num">03 · Encrypted</div>
             <h4 data-i18n="sec_p3_title">Encrypted on Your Device</h4>
-            <p data-i18n="sec_p3_body">Your memories live locally in protected on-device storage — sealed behind your phone’s own hardware security.</p>
+            <p data-i18n="sec_p3_body">All notes are encrypted and stored locally only on your phone — sealed behind your device’s own hardware security.</p>
           </div>
           <div class="proof-card">
-            <div class="proof-num">04 / OWNERSHIP</div>
+            <div class="proof-num">04 · Ownership</div>
             <h4 data-i18n="sec_p4_title">Your Data, Your Responsibility</h4>
             <p data-i18n="sec_p4_body">True sovereignty means full control. Export or import your entire archive anytime — you decide where backups live.</p>
           </div>
@@ -1229,7 +1301,7 @@ def build_html() -> str:
       <div>
         <div class="chapter-kicker" style="--accent: #C4B5FD;" data-i18n="cta_eyebrow">FREE · OPEN-SOURCE · ZERO ACCOUNTS</div>
         <h2 data-i18n="cta_title">Step back. Breathe. Know yourself.</h2>
-        <p data-i18n="cta_sub">Point your phone camera at a code to install keklist — private, encrypted, and yours from the very first tap.</p>
+        <p data-i18n="cta_sub">Point your phone camera at a code to install keklist — all notes are encrypted and stored only on your device from the very first tap.</p>
         <div class="mobile-ctas" style="margin-top: 26px;">
           <a class="m-btn m-btn--ios" href="{IOS_URL}" target="_blank" rel="noopener">
             {APPLE_ICON_SVG}
