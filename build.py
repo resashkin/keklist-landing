@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
 """
 Production landing page generator for keklist (https://keklist.me/).
+Style: Obsidian 2A — Asymmetric Spotlight.
 
 Usage:
     .venv/bin/python build.py
-
-Generates:
-    - index.html (Obsidian Dark Editorial, bilingual EN/RU with browser auto-detection,
-                  desktop scanner-reticle QR codes for App Store & Google Play,
-                  direct store CTAs on mobile)
 """
 
 from __future__ import annotations
@@ -50,7 +46,7 @@ GITHUB_ICON_SVG = """<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="t
 
 def make_styled_qr_svg(
     url: str,
-    fg: str = "#08080D",
+    fg: str = "#0A0A10",
     eye_accent: str = "#7C5CFF",
     bg: str = "#FFFFFF",
     badge: str = "apple",
@@ -90,18 +86,18 @@ def make_styled_qr_svg(
             x = c + quiet
             y = r + quiet
             parts.append(
-                f'<rect x="{x + 0.06:.2f}" y="{y + 0.06:.2f}" width="0.88" height="0.88" rx="0.22" fill="{fg}"/>'
+                f'<rect x="{x + 0.07:.2f}" y="{y + 0.07:.2f}" width="0.86" height="0.86" rx="0.32" fill="{fg}"/>'
             )
 
     for fr, fc in [(0, 0), (0, n - 7), (n - 7, 0)]:
         fx = fc + quiet
         fy = fr + quiet
         parts.append(
-            f'<rect x="{fx + 0.5:.2f}" y="{fy + 0.5:.2f}" width="6" height="6" rx="1.25" '
+            f'<rect x="{fx + 0.5:.2f}" y="{fy + 0.5:.2f}" width="6" height="6" rx="1.65" '
             f'fill="none" stroke="{fg}" stroke-width="1"/>'
         )
         parts.append(
-            f'<rect x="{fx + 2:.2f}" y="{fy + 2:.2f}" width="3" height="3" rx="0.65" fill="{eye_accent}"/>'
+            f'<rect x="{fx + 2:.2f}" y="{fy + 2:.2f}" width="3" height="3" rx="0.92" fill="{eye_accent}"/>'
         )
 
     cx = quiet + center
@@ -154,6 +150,11 @@ I18N_COPY = {
         "hero_title_1": "A journal",
         "hero_title_2": "that feels.",
         "hero_sub": "Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source, offline without internet, and encrypted only on your device.",
+        "sig_1_val": "Open-Source",
+        "sig_1_lbl": "Verifiable code on GitHub",
+        "sig_2_val": "0 KB",
+        "sig_2_lbl": "Offline · encrypted on-device",
+        "qr_heading": "Scan with your phone",
         "qr_ios_title": "App Store",
         "qr_ios_sub": "iPhone & iPad",
         "qr_android_title": "Google Play",
@@ -162,6 +163,8 @@ I18N_COPY = {
         "btn_ios": "Download on App Store",
         "btn_android": "Get it on Google Play",
         # 4 Core Principles
+        "principles_kicker": "FOUR CORE PRINCIPLES",
+        "principles_h2": "Not another note app. A mirror for a conscious life.",
         "p1_tag": "01 / AWARENESS",
         "p1_title": "The breath of your life, from above",
         "p1_body": "Meditation observes a single breath. keklist lets you step back and watch the wider rhythm of your days, weeks, and years unfold in one calm canvas.",
@@ -174,9 +177,7 @@ I18N_COPY = {
         "p4_tag": "04 / RADICAL SECURITY",
         "p4_title": "Your data. Your device. Your responsibility.",
         "p4_body": "Honesty requires absolute safety. Open-source, offline without internet, encrypted on your device — zero servers, zero accounts, total ownership.",
-        # Timeline
-        "sec_how_kicker": "HOW THE PRINCIPLES COME ALIVE",
-        "sec_how_h2": "Every detail serves honesty with yourself.",
+        # Chapters
         "ch_rhythm_tag": "01 / AWARENESS · LONG-ARC RHYTHM",
         "ch_rhythm_title": "Step back and see the waves of your life.",
         "ch_rhythm_body": "Weeks, months, and years in calm visual cards. Spot your brightest periods, notice recurring cycles, and watch yourself evolve — like a macro-level meditation.",
@@ -228,6 +229,11 @@ I18N_COPY = {
         "hero_title_1": "Дневник,",
         "hero_title_2": "который чувствует.",
         "hero_sub": "Помогает видеть дыхание своей жизни со стороны, называть эмоции и находить их истинные причины. Открытый код, без интернета и зашифровано только на вашем телефоне.",
+        "sig_1_val": "Open-Source",
+        "sig_1_lbl": "Открытый код на GitHub",
+        "sig_2_val": "0 КБ",
+        "sig_2_lbl": "Без интернета · шифрование на устройстве",
+        "qr_heading": "Наведите камеру телефона",
         "qr_ios_title": "App Store",
         "qr_ios_sub": "iPhone и iPad",
         "qr_android_title": "Google Play",
@@ -236,6 +242,8 @@ I18N_COPY = {
         "btn_ios": "Скачать в App Store",
         "btn_android": "Скачать в Google Play",
         # 4 Core Principles
+        "principles_kicker": "ЧЕТЫРЕ ПРИНЦИПА KEKLIST",
+        "principles_h2": "Не просто заметки. Зеркало осознанной жизни.",
         "p1_tag": "01 / ОСОЗНАННОСТЬ",
         "p1_title": "Дыхание вашей жизни со стороны",
         "p1_body": "Медитация учит наблюдать вдох и выдох в моменте. keklist даёт тот же ясный взгляд со стороны, но глобальнее — на ритм ваших дней, недель и лет.",
@@ -248,9 +256,7 @@ I18N_COPY = {
         "p4_tag": "04 / БЕЗОПАСНОСТЬ",
         "p4_title": "Ваши данные — ваша ответственность",
         "p4_body": "Быть до конца честным с собой можно только в полной безопасности. Открытый код, работа без интернета, шифрование на устройстве и ноль облаков.",
-        # Timeline
-        "sec_how_kicker": "КАК ПРИНЦИПЫ РАБОТАЮТ В ПРИЛОЖЕНИИ",
-        "sec_how_h2": "Каждая деталь служит честности с собой.",
+        # Chapters
         "ch_rhythm_tag": "01 / ОСОЗНАННОСТЬ · ГЛОБАЛЬНЫЙ РИТМ",
         "ch_rhythm_title": "Медитация масштабом в месяцы и годы.",
         "ch_rhythm_body": "Недели, месяцы и годы в спокойных карточках профиля. Наблюдайте волны состояний, находите самые светлые периоды и замечайте то, что ускользает в суете одного дня.",
@@ -295,8 +301,8 @@ I18N_COPY = {
 
 
 def build_html() -> str:
-    qr_ios = make_styled_qr_svg(IOS_URL, fg="#08080D", eye_accent="#7C5CFF", bg="#FFFFFF", badge="apple")
-    qr_android = make_styled_qr_svg(ANDROID_URL, fg="#08080D", eye_accent="#38BDF8", bg="#FFFFFF", badge="play")
+    qr_ios = make_styled_qr_svg(IOS_URL, fg="#0A0A10", eye_accent="#7C5CFF", bg="#FFFFFF", badge="apple")
+    qr_android = make_styled_qr_svg(ANDROID_URL, fg="#0A0A10", eye_accent="#10B981", bg="#FFFFFF", badge="play")
     dict_json = json.dumps(I18N_COPY, ensure_ascii=False)
 
     return f"""<!DOCTYPE html>
@@ -327,20 +333,21 @@ def build_html() -> str:
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
 
     :root {{
       --bg: #050508;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-hi: rgba(255, 255, 255, 0.22);
-      --text: #F5F5F9;
-      --muted: rgba(245, 245, 249, 0.62);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(255, 255, 255, 0.22);
+      --text: #F6F6FA;
+      --muted: rgba(246, 246, 250, 0.64);
       --violet: #7C5CFF;
       --cyan: #38BDF8;
       --emerald: #34D399;
       --rose: #FB7185;
+      --amber: #FBBF24;
     }}
 
     html {{ scroll-behavior: smooth; overflow-x: clip; }}
@@ -352,458 +359,517 @@ def build_html() -> str:
       line-height: 1.55;
       overflow-x: clip;
     }}
-
-    h1, h2, h3 {{ font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }}
-    .serif {{
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-    }}
+    h1, h2, h3, h4 {{ font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }}
     .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
 
     .wrap {{ max-width: 1220px; margin: 0 auto; padding: 0 28px; }}
 
-    .horizon-glow {{
+    .bg-mesh {{
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 68% 42% at 50% 42%, rgba(124, 92, 255, 0.19), transparent 72%),
-        radial-gradient(ellipse 46% 32% at 50% 0%, rgba(56, 189, 248, 0.12), transparent 68%);
+        radial-gradient(ellipse 52% 48% at 76% 18%, rgba(124, 92, 255, 0.24), transparent 70%),
+        radial-gradient(ellipse 40% 40% at 18% 22%, rgba(56, 189, 248, 0.10), transparent 68%),
+        radial-gradient(ellipse 45% 36% at 80% 82%, rgba(52, 211, 153, 0.10), transparent 70%);
     }}
     nav, header, main, section, footer {{ position: relative; z-index: 1; }}
 
-    /* ── Architectural Hairline Nav ─────────────────────────────────── */
+    /* ── Header ─────────────────────────────────────────────────────── */
     .nav {{
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(5, 5, 8, 0.78);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--line);
+      background: rgba(5, 5, 8, 0.74);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }}
     .nav-inner {{
-      height: 62px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }}
     .brand {{
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: #fff;
+      color: var(--text);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 16.5px;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.03em;
     }}
     .brand-mark {{
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      border: 1px solid var(--line-hi);
-      background: #0F0F16;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #252534, #0C0C12);
+      border: 1px solid rgba(255,255,255,0.18);
       display: grid;
       place-items: center;
-      padding: 5px;
+      padding: 6px;
     }}
     .brand-mark svg {{ width: 100%; height: 100%; }}
     .nav-links {{ display: flex; gap: 28px; align-items: center; }}
     .nav-links a {{
       color: var(--muted);
       text-decoration: none;
-      font-size: 13px;
-      letter-spacing: 0.02em;
+      font-size: 14px;
+      font-weight: 500;
       transition: color 0.15s;
     }}
     .nav-links a:hover {{ color: #fff; }}
     .nav-right {{ display: flex; align-items: center; gap: 10px; }}
-    .lang-box {{
+    .lang-pill {{
       display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
     }}
     .lang-btn {{
       border: none;
       background: transparent;
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }}
-    .lang-btn.is-active {{ background: rgba(255,255,255,0.15); color: #fff; }}
+    .lang-btn.is-active {{ background: rgba(255,255,255,0.16); color: #fff; }}
     .nav-cta {{
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.06);
+      background: linear-gradient(135deg, #8B6EFF, #6344F5);
       color: #fff;
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 8px;
-      transition: background 0.15s, color 0.15s;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 17px;
+      border-radius: 999px;
+      box-shadow: 0 6px 22px rgba(124,92,255,0.35);
+      transition: transform 0.15s;
     }}
-    .nav-cta:hover {{ background: #fff; color: #050508; }}
+    .nav-cta:hover {{ transform: translateY(-1px); }}
 
-    /* ── Gallery-Installation Centered Hero ─────────────────────────── */
+    /* ── Asymmetric Split Hero ──────────────────────────────────────── */
     .hero {{
-      padding: 56px 0 72px;
-      border-bottom: 1px solid var(--line);
-      text-align: center;
+      padding: 52px 0 74px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
     }}
-    .hero-meta {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .hero-grid {{
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: center;
+    }}
+    .hero-grid > * {{ min-width: 0; }}
+    .hero-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.30);
       color: #6EE7B7;
-      margin-bottom: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }}
+    .live-dot {{
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 10px #34D399;
+      flex-shrink: 0;
     }}
     .hero-h1 {{
-      font-size: clamp(38px, 6.4vw, 88px);
-      font-weight: 700;
-      line-height: 0.97;
-      letter-spacing: -0.04em;
+      font-size: clamp(36px, 5.4vw, 76px);
+      font-weight: 800;
+      line-height: 1.01;
+      letter-spacing: -0.044em;
       margin-bottom: 18px;
     }}
-    .hero-h1 .serif {{
-      font-size: 1.09em;
-      background: linear-gradient(95deg, #E2D9FF 0%, #9E86FF 50%, #7DD3FC 100%);
+    .hero-h1 .grad {{
+      background: linear-gradient(100deg, #C4B5FD 0%, #7C5CFF 46%, #38BDF8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      padding-right: 4px;
     }}
     .hero-sub {{
-      font-size: 17px;
+      font-size: 17.5px;
       color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 46px;
+      max-width: 545px;
       line-height: 1.62;
+      margin-bottom: 24px;
     }}
-
-    /* Symmetric 3-column Hero Gallery */
-    .gallery-triptych {{
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      gap: 40px;
-      align-items: center;
-      max-width: 1020px;
-      margin: 0 auto;
-    }}
-    .gallery-triptych > * {{ min-width: 0; }}
-
-    .qr-monolith {{
+    .signal-row {{
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 28px;
+    }}
+    .signal-chip {{
+      display: inline-flex;
       align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(246,246,250,0.88);
+    }}
+    .signal-chip b {{ font-family: 'JetBrains Mono', monospace; color: #6EE7B7; }}
+    .signal-chip--v b {{ color: #C4B5FD; }}
+
+    /* Desktop Sculpted QR Bar */
+    .qr-bar-desktop {{ display: block; }}
+    .qr-bar {{
+      background: linear-gradient(180deg, rgba(255,255,255,0.065), rgba(255,255,255,0.025));
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 26px;
+      padding: 16px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.12) inset;
+      max-width: 520px;
+    }}
+    .qr-bar-head {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 11.5px;
+    }}
+    .qr-bar-head .k {{
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.86);
+    }}
+    .qr-bar-head .h {{ color: var(--muted); }}
+    .qr-bar-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
+    .qr-tile {{
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px;
+      border-radius: 18px;
+      background: rgba(8, 8, 14, 0.72);
+      border: 1px solid rgba(255,255,255,0.10);
       text-decoration: none;
       color: var(--text);
-      padding: 24px 20px 20px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.032);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      position: relative;
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }}
-    .qr-monolith:hover {{
-      transform: translateY(-4px);
-      border-color: rgba(167, 139, 250, 0.55);
-      box-shadow: 0 24px 60px rgba(124, 92, 255, 0.2);
+    .qr-tile:hover {{
+      transform: translateY(-3px);
+      border-color: rgba(124,92,255,0.6);
+      box-shadow: 0 14px 34px rgba(124,92,255,0.22);
     }}
-    .qr-monolith--android:hover {{
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 24px 60px rgba(56, 189, 248, 0.18);
+    .qr-tile--android:hover {{
+      border-color: rgba(52,211,153,0.6);
+      box-shadow: 0 14px 34px rgba(52,211,153,0.18);
     }}
-    .reticle-wrap {{ position: relative; padding: 12px; margin-bottom: 16px; }}
-    .reticle-wrap::before, .reticle-wrap::after {{
-      content: '';
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: rgba(167, 139, 250, 0.72);
-      border-style: solid;
-      pointer-events: none;
-    }}
-    .qr-monolith--android .reticle-wrap::before,
-    .qr-monolith--android .reticle-wrap::after {{ border-color: rgba(56, 189, 248, 0.72); }}
-    .reticle-wrap::before {{ top: 0; left: 0; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }}
-    .reticle-wrap::after {{ bottom: 0; right: 0; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }}
-    .qr-square {{
-      width: 138px;
-      height: 138px;
+    .qr-reticle {{
+      width: 98px;
+      height: 98px;
+      padding: 5px;
       border-radius: 14px;
       background: #FFFFFF;
-      padding: 6px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
     }}
-    .qr-square svg {{ width: 100%; height: 100%; display: block; }}
-    .qr-plat-row {{ display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }}
-    .qr-plat-row svg {{ width: 16px; height: 16px; }}
-    .qr-sub-line {{ font-size: 12.5px; color: var(--muted); margin-top: 2px; }}
-    .qr-scan-tag {{
-      margin-top: 12px;
+    .qr-reticle svg {{ width: 100%; height: 100%; display: block; }}
+    .qr-tile-plat {{
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.46);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #C4B5FD;
+      margin-bottom: 5px;
     }}
+    .qr-tile--android .qr-tile-plat {{ color: #6EE7B7; }}
+    .qr-tile-plat svg {{ width: 13px; height: 13px; }}
+    .qr-tile-name {{ font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }}
+    .qr-tile-sub {{ font-size: 12px; color: var(--muted); margin-top: 2px; }}
 
-    /* Mobile direct buttons */
-    .mobile-ctas {{ display: none; flex-direction: column; gap: 11px; margin: 0 auto 36px; max-width: 340px; }}
+    /* Mobile direct store CTAs */
+    .mobile-ctas {{ display: none; flex-direction: column; gap: 11px; }}
     .m-btn {{
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       padding: 15px 20px;
-      border-radius: 14px;
+      border-radius: 16px;
       text-decoration: none;
+      font-size: 15.5px;
       font-weight: 700;
-      font-size: 15px;
     }}
     .m-btn svg {{ width: 19px; height: 19px; }}
-    .m-btn--ios {{ background: #fff; color: #050508; }}
-    .m-btn--android {{ background: rgba(255,255,255,0.07); color: #fff; border: 1px solid var(--line-hi); }}
+    .m-btn--ios {{ background: #fff; color: #06060A; }}
+    .m-btn--android {{
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid var(--border-hi);
+    }}
 
+    /* Hero Dual-Device Fan */
+    .hero-devices {{
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 610px;
+    }}
+    .hero-orb {{
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,92,255,0.34), rgba(56,189,248,0.12) 55%, transparent 72%);
+      filter: blur(36px);
+      z-index: 0;
+    }}
     .phone {{
-      width: 300px;
+      width: 298px;
       border-radius: 48px;
       padding: 10px;
       background: linear-gradient(155deg, rgba(255,255,255,0.24), rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.14));
-      box-shadow: 0 40px 100px rgba(0,0,0,0.85), 0 0 80px rgba(124,92,255,0.20);
-      margin: 0 auto;
+      box-shadow: 0 36px 90px rgba(0,0,0,0.82);
+      position: relative;
+      z-index: 3;
     }}
+    .phone--secondary {{
+      position: absolute;
+      width: 238px;
+      right: 4px;
+      bottom: 24px;
+      z-index: 2;
+      transform: rotate(7deg);
+      opacity: 0.92;
+      border-radius: 40px;
+      padding: 8px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+    }}
+    .phone--secondary .phone-inner {{ border-radius: 33px; }}
+    .phone--main {{ transform: translateX(-34px) rotate(-1.5deg); }}
     .phone-inner {{
       border-radius: 39px;
       overflow: hidden;
       background: #000;
       aspect-ratio: 9 / 19.45;
     }}
-    .phone-inner img, .phone-inner video {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+    .phone-inner img, .phone-inner video {{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }}
 
-    /* ── 4 Core Principles Hairline Band ────────────────────────────── */
-    .principles-band {{ border-bottom: 1px solid var(--line); }}
-    .principles-row {{
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-left: 1px solid var(--line);
+    /* ── 4 Core Principles Grid ─────────────────────────────────────── */
+    .principles-section {{
+      padding: 88px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
     }}
-    .p-col {{
-      padding: 36px 26px;
-      border-right: 1px solid var(--line);
-      background: rgba(255,255,255,0.012);
-    }}
-    .p-code {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--p-col, #A78BFA);
-      margin-bottom: 14px;
-    }}
-    .p-col h3 {{
-      font-size: 18.5px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }}
-    .p-col p {{ font-size: 13.8px; color: var(--muted); line-height: 1.6; }}
-
-    /* ── Interactive Principle Walkthrough ──────────────────────────── */
-    .timeline-section {{ padding: 96px 0; border-bottom: 1px solid var(--line); }}
-    .sec-head {{
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 52px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--line);
-    }}
+    .sec-head {{ max-width: 720px; margin-bottom: 44px; }}
     .sec-kicker {{
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #38BDF8;
-      margin-bottom: 10px;
-    }}
-    .sec-h2 {{
-      font-size: clamp(28px, 4.2vw, 52px);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-    }}
-
-    .day-grid {{
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 52px;
-      align-items: center;
-    }}
-    .day-grid > * {{ min-width: 0; }}
-    .timeline-list {{
-      border-left: 1px solid var(--line);
-      padding-left: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }}
-    .t-step {{
-      position: relative;
-      text-align: left;
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text);
-      padding: 15px 18px;
-      border-radius: 18px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }}
-    .t-step::before {{
-      content: '';
-      position: absolute;
-      left: -29px;
-      top: 23px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #222230;
-      border: 1.5px solid rgba(255,255,255,0.28);
-      transition: all 0.2s ease;
-    }}
-    .t-step:hover {{ background: rgba(255,255,255,0.03); }}
-    .t-step.is-active {{
-      background: rgba(255,255,255,0.055);
-      border-color: rgba(167, 139, 250, 0.42);
-    }}
-    .t-step.is-active::before {{
-      background: #A78BFA;
-      border-color: #fff;
-      box-shadow: 0 0 14px #A78BFA;
-    }}
-    .t-time {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: #A78BFA;
-      letter-spacing: 0.08em;
-      margin-bottom: 5px;
-    }}
-    .t-title {{ font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }}
-    .t-body {{ font-size: 13.8px; color: var(--muted); line-height: 1.52; }}
-
-    .stage-box {{
-      display: flex;
-      justify-content: center;
-      padding: 36px 20px;
-      border-radius: 32px;
-      border: 1px solid var(--line);
-      background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(124,92,255,0.18), rgba(255,255,255,0.015) 72%);
-    }}
-    .stage-panel {{ display: none; width: 100%; height: 100%; }}
-    .stage-panel.is-active {{ display: block; animation: rise 0.28s ease; }}
-    @keyframes rise {{
-      from {{ opacity: 0.25; transform: scale(0.985); }}
-      to {{ opacity: 1; transform: scale(1); }}
-    }}
-
-    /* ── Architectural Security & Sovereignty Section ───────────────── */
-    .spec-section {{
-      padding: 92px 0;
-      border-bottom: 1px solid var(--line);
-      background: radial-gradient(ellipse 68% 55% at 50% 0%, rgba(52,211,153,0.11), transparent 72%);
-    }}
-    .spec-top {{
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 48px;
-      align-items: center;
-      margin-bottom: 52px;
-    }}
-    .spec-top > * {{ min-width: 0; }}
-    .github-pill {{
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-top: 22px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: 1px solid rgba(52,211,153,0.45);
-      background: rgba(52,211,153,0.10);
-      color: #A7F3D0;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: background 0.16s, transform 0.16s;
-    }}
-    .github-pill:hover {{ background: rgba(52,211,153,0.2); transform: translateY(-1px); }}
-    .github-pill svg {{ width: 17px; height: 17px; }}
-
-    .ipad-glass {{
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.15);
-      box-shadow: 0 28px 70px rgba(0,0,0,0.72);
-    }}
-    .ipad-glass img {{ width: 100%; display: block; }}
-
-    .hairline-grid {{
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-    }}
-    .h-cell {{
-      padding: 28px 24px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,0.015);
-    }}
-    .h-num {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.1em;
-      color: #34D399;
+      text-transform: uppercase;
+      color: #A78BFA;
       margin-bottom: 12px;
     }}
-    .h-title {{ font-size: 16.5px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }}
-    .h-body {{ font-size: 13.5px; color: var(--muted); line-height: 1.58; }}
-
-    /* ── Closing Gallery CTA ────────────────────────────────────────── */
-    .closing {{
-      padding: 92px 0 96px;
-      text-align: center;
-      background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(124,92,255,0.20), transparent 72%);
+    .sec-h2 {{
+      font-size: clamp(30px, 4.2vw, 50px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
     }}
-    .closing h2 {{
-      font-size: clamp(32px, 4.8vw, 60px);
+    .principles-grid {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }}
+    .p-card {{
+      padding: 26px 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }}
+    .p-card::before {{
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: var(--p-accent, #7C5CFF);
+      opacity: 0.85;
+    }}
+    .p-tag {{
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
       font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--p-accent, #A78BFA);
+    }}
+    .p-title {{ font-size: 19px; font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; }}
+    .p-body {{ font-size: 14px; color: var(--muted); line-height: 1.6; }}
+
+    /* ── Spotlight Chapters ─────────────────────────────────────────── */
+    .chapter {{
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }}
+    .chapter-grid {{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: center;
+    }}
+    .chapter-grid > * {{ min-width: 0; }}
+    .chapter--flip .chapter-copy {{ order: 2; }}
+    .chapter--flip .chapter-visual {{ order: 1; }}
+    .chapter-kicker {{
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: var(--accent, #A78BFA);
+    }}
+    .chapter-h2 {{
+      font-size: clamp(28px, 3.8vw, 46px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.038em;
+      margin-bottom: 16px;
+    }}
+    .chapter-p {{ font-size: 16.5px; color: var(--muted); line-height: 1.65; max-width: 500px; }}
+    .chapter-chips {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }}
+    .g-chip {{
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.12);
+    }}
+    .spotlight-stage {{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 36px 24px;
+      border-radius: 34px;
+      background: radial-gradient(ellipse 75% 75% at 50% 50%, var(--stage-glow, rgba(124,92,255,0.16)), rgba(255,255,255,0.025) 75%);
+      border: 1px solid rgba(255,255,255,0.09);
+      overflow: hidden;
+    }}
+    .spotlight-stage .phone {{ width: 266px; border-radius: 42px; padding: 8px; }}
+    .spotlight-stage .phone-inner {{ border-radius: 35px; }}
+    .ipad-frame {{
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.7);
+    }}
+    .ipad-frame img {{ width: 100%; display: block; }}
+
+    /* ── Radical Security Vault Section ─────────────────────────────── */
+    .security-section {{
+      padding: 96px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(52,211,153,0.13), transparent 72%);
+    }}
+    .security-top {{
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 44px;
+    }}
+    .security-top > * {{ min-width: 0; }}
+    .github-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.40);
+      color: #A7F3D0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.18s, transform 0.18s;
+    }}
+    .github-btn:hover {{ background: rgba(52, 211, 153, 0.2); transform: translateY(-2px); }}
+    .github-btn svg {{ width: 18px; height: 18px; }}
+
+    .sec-proof-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }}
+    .proof-card {{
+      padding: 24px 22px;
+      border-radius: 22px;
+      background: rgba(8, 12, 11, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+    }}
+    .proof-num {{
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #34D399;
+      margin-bottom: 10px;
+    }}
+    .proof-card h4 {{ font-size: 16.5px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }}
+    .proof-card p {{ font-size: 13.8px; color: var(--muted); line-height: 1.58; }}
+
+    /* ── Closing CTA ────────────────────────────────────────────────── */
+    .closing {{
+      padding: 88px 0 96px;
+      background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(124,92,255,0.22), transparent 72%);
+    }}
+    .closing-grid {{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 48px;
+      align-items: center;
+    }}
+    .closing-grid > * {{ min-width: 0; }}
+    .closing h2 {{
+      font-size: clamp(32px, 4.6vw, 56px);
+      font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.03;
       margin-bottom: 14px;
     }}
-    .closing p {{ font-size: 16.5px; color: var(--muted); max-width: 520px; margin: 0 auto 40px; }}
-    .closing-qr-row {{ display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }}
-    .closing-qr-row .qr-monolith {{ width: 248px; }}
+    .closing p {{ font-size: 17px; color: var(--muted); max-width: 490px; }}
 
-    footer {{ border-top: 1px solid var(--line); padding: 26px 0; }}
+    footer {{ border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 0; }}
     .footer-inner {{
       display: flex;
       justify-content: space-between;
@@ -818,30 +884,31 @@ def build_html() -> str:
     .footer-links a:hover {{ color: #fff; }}
 
     /* ── Responsive ─────────────────────────────────────────────────── */
-    @media (max-width: 980px) {{
-      .gallery-triptych {{ grid-template-columns: 1fr; }}
-      .gallery-triptych .qr-monolith {{ display: none; }}
-      .principles-row, .hairline-grid {{ grid-template-columns: repeat(2, 1fr); }}
-      .p-col {{ border-bottom: 1px solid var(--line); }}
-      .day-grid, .spec-top {{ grid-template-columns: 1fr; }}
-      .stage-box {{ order: -1; }}
-      .closing-qr-row {{ display: none; }}
-      .mobile-ctas {{ display: flex; width: 100%; }}
+    @media (max-width: 1020px) {{
+      .hero-grid, .chapter-grid, .security-top, .closing-grid {{ grid-template-columns: 1fr; gap: 38px; }}
+      .chapter--flip .chapter-copy {{ order: 1; }}
+      .chapter--flip .chapter-visual {{ order: 2; }}
+      .phone--secondary {{ display: none; }}
+      .phone--main {{ transform: none; }}
+      .hero-devices {{ min-height: auto; }}
+      .principles-grid, .sec-proof-grid {{ grid-template-columns: repeat(2, 1fr); }}
     }}
     @media (max-width: 780px) {{
       .nav-links {{ display: none; }}
-      .nav-cta {{ padding: 6px 12px; font-size: 12px; }}
+      .nav-cta {{ padding: 7px 13px; font-size: 12px; }}
+      .qr-bar-desktop {{ display: none; }}
+      .mobile-ctas {{ display: flex; width: 100%; }}
       .wrap {{ padding: 0 18px; }}
-      .hero {{ padding: 36px 0 54px; }}
-      .hero-sub {{ font-size: 15.5px; margin-bottom: 26px; }}
-      .phone {{ width: 270px; }}
-      .principles-row, .hairline-grid {{ grid-template-columns: 1fr; }}
-      .timeline-section, .spec-section {{ padding: 64px 0; }}
+      .hero {{ padding: 34px 0 54px; }}
+      .hero-sub {{ font-size: 15.5px; }}
+      .phone {{ width: 272px; }}
+      .principles-grid, .sec-proof-grid {{ grid-template-columns: 1fr; }}
+      .chapter, .principles-section, .security-section {{ padding: 56px 0; }}
     }}
   </style>
 </head>
 <body>
-  <div class="horizon-glow" aria-hidden="true"></div>
+  <div class="bg-mesh" aria-hidden="true"></div>
 
   <nav class="nav">
     <div class="wrap nav-inner">
@@ -850,12 +917,12 @@ def build_html() -> str:
         <span>keklist</span>
       </a>
       <div class="nav-links">
-        <a href="#timeline" data-i18n="nav_features">How it works</a>
+        <a href="#chapters" data-i18n="nav_features">How it works</a>
         <a href="#security" data-i18n="nav_security">Security</a>
         <a href="{GITHUB_URL}" target="_blank" rel="noopener" data-i18n="nav_github">Open Source ↗</a>
       </div>
       <div class="nav-right">
-        <div class="lang-box" role="group" aria-label="Language">
+        <div class="lang-pill" role="group" aria-label="Language">
           <button class="lang-btn" data-lang="en" type="button">EN</button>
           <button class="lang-btn" data-lang="ru" type="button">RU</button>
         </div>
@@ -864,242 +931,342 @@ def build_html() -> str:
     </div>
   </nav>
 
-  <!-- Gallery Triptych Hero -->
+  <!-- Asymmetric Spotlight Hero -->
   <header class="hero">
-    <div class="wrap">
-      <div class="hero-meta" data-i18n="hero_eyebrow">MINDFULNESS · OPEN-SOURCE · 100% OFFLINE</div>
-      <h1 class="hero-h1">
-        <span data-i18n="hero_title_1">A journal</span><br/>
-        <span class="serif" data-i18n="hero_title_2">that feels.</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero_sub">
-        Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source, offline without internet, and encrypted only on your device.
-      </p>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-pill mono">
+          <span class="live-dot"></span>
+          <span data-i18n="hero_eyebrow">MINDFULNESS · OPEN-SOURCE · 100% OFFLINE</span>
+        </div>
+        <h1 class="hero-h1">
+          <span data-i18n="hero_title_1">A journal</span><br/>
+          <span class="grad" data-i18n="hero_title_2">that feels.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Step back to see the breath of your life, name every emotion, and uncover its true cause. Open-source, offline without internet, and encrypted only on your device.
+        </p>
 
-      <div class="mobile-ctas">
-        <a class="m-btn m-btn--ios" href="{IOS_URL}" target="_blank" rel="noopener">
-          {APPLE_ICON_SVG}
-          <span data-i18n="btn_ios">Download on App Store</span>
-        </a>
-        <a class="m-btn m-btn--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
-          {PLAY_ICON_SVG}
-          <span data-i18n="btn_android">Get it on Google Play</span>
-        </a>
+        <div class="signal-row">
+          <span class="signal-chip"><b data-i18n="sig_1_val">Open-Source</b> <span data-i18n="sig_1_lbl">Verifiable code on GitHub</span></span>
+          <span class="signal-chip signal-chip--v"><b data-i18n="sig_2_val">0 KB</b> <span data-i18n="sig_2_lbl">Offline · encrypted on-device</span></span>
+        </div>
+
+        <!-- Desktop Sculpted QR Bar -->
+        <div class="qr-bar-desktop">
+          <div class="qr-bar">
+            <div class="qr-bar-head">
+              <span class="k" data-i18n="qr_heading">Scan with your phone</span>
+              <span class="h" data-i18n="qr_click_hint">Scan or click to open</span>
+            </div>
+            <div class="qr-bar-grid">
+              <a class="qr-tile" href="{IOS_URL}" target="_blank" rel="noopener">
+                <div class="qr-reticle">{qr_ios}</div>
+                <div>
+                  <div class="qr-tile-plat">{APPLE_ICON_SVG}<span>iOS</span></div>
+                  <div class="qr-tile-name" data-i18n="qr_ios_title">App Store</div>
+                  <div class="qr-tile-sub" data-i18n="qr_ios_sub">iPhone &amp; iPad</div>
+                </div>
+              </a>
+              <a class="qr-tile qr-tile--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
+                <div class="qr-reticle">{qr_android}</div>
+                <div>
+                  <div class="qr-tile-plat">{PLAY_ICON_SVG}<span>Android</span></div>
+                  <div class="qr-tile-name" data-i18n="qr_android_title">Google Play</div>
+                  <div class="qr-tile-sub" data-i18n="qr_android_sub">Android</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Direct Store Buttons -->
+        <div class="mobile-ctas">
+          <a class="m-btn m-btn--ios" href="{IOS_URL}" target="_blank" rel="noopener">
+            {APPLE_ICON_SVG}
+            <span data-i18n="btn_ios">Download on App Store</span>
+          </a>
+          <a class="m-btn m-btn--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
+            {PLAY_ICON_SVG}
+            <span data-i18n="btn_android">Get it on Google Play</span>
+          </a>
+        </div>
       </div>
 
-      <div class="gallery-triptych">
-        <a class="qr-monolith" href="{IOS_URL}" target="_blank" rel="noopener">
-          <div class="reticle-wrap"><div class="qr-square">{qr_ios}</div></div>
-          <div class="qr-plat-row">{APPLE_ICON_SVG}<span data-i18n="qr_ios_title">App Store</span></div>
-          <div class="qr-sub-line" data-i18n="qr_ios_sub">iPhone &amp; iPad</div>
-          <div class="qr-scan-tag" data-i18n="qr_click_hint">Scan or click to open</div>
-        </a>
-
-        <div class="phone">
+      <!-- Dual-Device Fan -->
+      <div class="hero-devices">
+        <div class="hero-orb" aria-hidden="true"></div>
+        <div class="phone phone--main">
           <div class="phone-inner">
             <img data-day-screen src="assets/screens/day_en.webp" alt="keklist living diary" fetchpriority="high" />
           </div>
         </div>
-
-        <a class="qr-monolith qr-monolith--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
-          <div class="reticle-wrap"><div class="qr-square">{qr_android}</div></div>
-          <div class="qr-plat-row">{PLAY_ICON_SVG}<span data-i18n="qr_android_title">Google Play</span></div>
-          <div class="qr-sub-line" data-i18n="qr_android_sub">Android</div>
-          <div class="qr-scan-tag" data-i18n="qr_click_hint">Scan or click to open</div>
-        </a>
+        <div class="phone phone--secondary" aria-hidden="true">
+          <div class="phone-inner">
+            <img src="assets/screens/insights.webp" alt="" />
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- 4 Core Principles Architectural Band -->
-  <section class="principles-band" aria-label="Core principles">
+  <!-- 4 Core Principles Overview -->
+  <section class="principles-section" aria-label="Core principles">
     <div class="wrap">
-      <div class="principles-row">
-        <article class="p-col" style="--p-col: #38BDF8;">
-          <div class="p-code" data-i18n="p1_tag">01 / AWARENESS</div>
-          <h3 data-i18n="p1_title">The breath of your life, from above</h3>
-          <p data-i18n="p1_body">Meditation observes a single breath. keklist lets you step back and watch the wider rhythm of your days, weeks, and years unfold in one calm canvas.</p>
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="principles_kicker">FOUR CORE PRINCIPLES</div>
+        <h2 class="sec-h2" data-i18n="principles_h2">Not another note app. A mirror for a conscious life.</h2>
+      </div>
+      <div class="principles-grid">
+        <article class="p-card" style="--p-accent: #38BDF8;">
+          <div class="p-tag" data-i18n="p1_tag">01 / AWARENESS</div>
+          <h3 class="p-title" data-i18n="p1_title">The breath of your life, from above</h3>
+          <p class="p-body" data-i18n="p1_body">Meditation observes a single breath. keklist lets you step back and watch the wider rhythm of your days, weeks, and years unfold in one calm canvas.</p>
         </article>
-        <article class="p-col" style="--p-col: #A78BFA;">
-          <div class="p-code" data-i18n="p2_tag">02 / EMOTIONAL INTELLIGENCE</div>
-          <h3 data-i18n="p2_title">Expand the boundaries of your mind</h3>
-          <p data-i18n="p2_body">Unnamed feelings run on autopilot. Naming nuanced states — across 40+ emotions and your own custom tags — turns noise into clarity and inner freedom.</p>
+        <article class="p-card" style="--p-accent: #A78BFA;">
+          <div class="p-tag" data-i18n="p2_tag">02 / EMOTIONAL INTELLIGENCE</div>
+          <h3 class="p-title" data-i18n="p2_title">Expand the boundaries of your mind</h3>
+          <p class="p-body" data-i18n="p2_body">Unnamed feelings run on autopilot. Naming nuanced states — across 40+ emotions and your own custom tags — turns noise into clarity and inner freedom.</p>
         </article>
-        <article class="p-col" style="--p-col: #FBBF24;">
-          <div class="p-code" data-i18n="p3_tag">03 / SEARCH FOR TRUTH</div>
-          <h3 data-i18n="p3_title">Find the real cause behind every emotion</h3>
-          <p data-i18n="p3_body">Go beyond surface labels. Put thoughts, photos, voice intonation, and later reflections side by side to see what truly triggered what you felt.</p>
+        <article class="p-card" style="--p-accent: #FBBF24;">
+          <div class="p-tag" data-i18n="p3_tag">03 / SEARCH FOR TRUTH</div>
+          <h3 class="p-title" data-i18n="p3_title">Find the real cause behind every emotion</h3>
+          <p class="p-body" data-i18n="p3_body">Go beyond surface labels. Put thoughts, photos, voice intonation, and later reflections side by side to see what truly triggered what you felt.</p>
         </article>
-        <article class="p-col" style="--p-col: #34D399;">
-          <div class="p-code" data-i18n="p4_tag">04 / RADICAL SECURITY</div>
-          <h3 data-i18n="p4_title">Your data. Your device. Your responsibility.</h3>
-          <p data-i18n="p4_body">Honesty requires absolute safety. Open-source, offline without internet, encrypted on your device — zero servers, zero accounts, total ownership.</p>
+        <article class="p-card" style="--p-accent: #34D399;">
+          <div class="p-tag" data-i18n="p4_tag">04 / RADICAL SECURITY</div>
+          <h3 class="p-title" data-i18n="p4_title">Your data. Your device. Your responsibility.</h3>
+          <p class="p-body" data-i18n="p4_body">Honesty requires absolute safety. Open-source, offline without internet, encrypted on your device — zero servers, zero accounts, total ownership.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Principle Walkthrough -->
-  <section id="timeline" class="timeline-section">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker" data-i18n="sec_how_kicker">HOW THE PRINCIPLES COME ALIVE</div>
-          <h2 class="sec-h2" data-i18n="sec_how_h2">Every detail serves honesty with yourself.</h2>
+  <!-- Spotlight Value Chapters -->
+  <main id="chapters">
+    <!-- 01 Awareness: Long-Arc Rhythm -->
+    <section class="chapter" style="--accent: #38BDF8; --stage-glow: rgba(56, 189, 248, 0.18);">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <div class="chapter-kicker" data-i18n="ch_rhythm_tag">01 / AWARENESS · LONG-ARC RHYTHM</div>
+          <h2 class="chapter-h2" data-i18n="ch_rhythm_title">Step back and see the waves of your life.</h2>
+          <p class="chapter-p" data-i18n="ch_rhythm_body">Weeks, months, and years in calm visual cards. Spot your brightest periods, notice recurring cycles, and watch yourself evolve — like a macro-level meditation.</p>
         </div>
-      </div>
-
-      <div class="day-grid">
-        <div class="timeline-list" role="tablist">
-          <button class="t-step is-active" data-step="profile" role="tab" aria-selected="true" type="button">
-            <div class="t-time" data-i18n="ch_rhythm_tag">01 / AWARENESS · LONG-ARC RHYTHM</div>
-            <div class="t-title" data-i18n="ch_rhythm_title">Step back and see the waves of your life.</div>
-            <div class="t-body" data-i18n="ch_rhythm_body">Weeks, months, and years in calm visual cards. Spot your brightest periods, notice recurring cycles, and watch yourself evolve — like a macro-level meditation.</div>
-          </button>
-
-          <button class="t-step" data-step="gallery" role="tab" aria-selected="false" type="button">
-            <div class="t-time" data-i18n="ch_awareness_tag">01 / AWARENESS · LIVING CANVAS</div>
-            <div class="t-title" data-i18n="ch_awareness_title">Watch every day breathe in full context.</div>
-            <div class="t-body" data-i18n="ch_awareness_body">Your camera roll photos and videos gently gather beside your thoughts automatically — turning fragmented moments into a living panorama you can zoom with a pinch.</div>
-          </button>
-
-          <button class="t-step" data-step="emotions" role="tab" aria-selected="false" type="button">
-            <div class="t-time" data-i18n="ch_eq_tag">02 / EMOTIONAL INTELLIGENCE</div>
-            <div class="t-title" data-i18n="ch_eq_title">Precision of feeling expands the mind.</div>
-            <div class="t-body" data-i18n="ch_eq_body">Choose from 40+ distinct emotional shades — calm, inspired, proud, nostalgic, anxious — or invent your own tags with any emoji. The finer your vocabulary, the clearer your thinking.</div>
-          </button>
-
-          <button class="t-step" data-step="circles" role="tab" aria-selected="false" type="button">
-            <div class="t-time" data-i18n="ch_voice_tag">02 / EMOTIONAL INTELLIGENCE · RAW SIGNAL</div>
-            <div class="t-title" data-i18n="ch_voice_title">Say it aloud. Film a circle.</div>
-            <div class="t-body" data-i18n="ch_voice_body">Typing filters and edits what you really feel. Hold to record unfiltered voice intonation or a quick video circle — capturing honest truth before your mind rationalizes it.</div>
-          </button>
-
-          <button class="t-step" data-step="calendar" role="tab" aria-selected="false" type="button">
-            <div class="t-time" data-i18n="ch_truth_tag">03 / SEARCH FOR TRUTH · ROOT CAUSES</div>
-            <div class="t-title" data-i18n="ch_truth_title">Return to any day — and ask why it really happened.</div>
-            <div class="t-body" data-i18n="ch_truth_body">Scroll across years, search by emotion or keyword, and attach threaded reflections weeks later. Perspective turns raw emotion into genuine insight about your true triggers.</div>
-          </button>
-
-          <button class="t-step" data-step="web" role="tab" aria-selected="false" type="button">
-            <div class="t-time" data-i18n="ch_desktop_tag">03 / DEEP REFLECTION · PHONE AS SERVER</div>
-            <div class="t-title" data-i18n="ch_desktop_title">Think deeply on a full keyboard. Your phone stays the server.</div>
-            <div class="t-body" data-i18n="ch_desktop_body">Turn on local Wi-Fi access and open keklist full-screen in your laptop browser — or write on iPad. Deep long-form inquiry with zero cloud servers in between.</div>
-          </button>
-        </div>
-
-        <div class="stage-box">
-          <div class="phone">
-            <div class="phone-inner">
-              <div class="stage-panel is-active" data-panel="profile">
+        <div class="chapter-visual">
+          <div class="spotlight-stage">
+            <div class="phone">
+              <div class="phone-inner">
                 <video autoplay muted loop playsinline poster="assets/screens/insights.webp">
                   <source src="assets/videos/profile.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="stage-panel" data-panel="gallery">
-                <video muted loop playsinline preload="metadata" poster="assets/screens/gallery.webp">
-                  <source src="assets/videos/gallery.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="stage-panel" data-panel="emotions">
-                <img src="assets/screens/emotions.webp" alt="Emotion vocabulary" loading="lazy" />
-              </div>
-              <div class="stage-panel" data-panel="circles">
-                <video muted loop playsinline preload="metadata" poster="assets/screens/voice.webp">
-                  <source src="assets/videos/circles.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="stage-panel" data-panel="calendar">
-                <img src="assets/screens/calendar.webp" alt="Calendar &amp; reflections" loading="lazy" />
-              </div>
-              <div class="stage-panel" data-panel="web">
-                <video muted loop playsinline preload="metadata">
-                  <source src="assets/videos/web.mp4" type="video/mp4" />
                 </video>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 04 Radical Security Architectural Spec Sheet -->
-  <section id="security" class="spec-section">
-    <div class="wrap">
-      <div class="spec-top">
-        <div>
-          <div class="sec-kicker" style="color: #34D399;" data-i18n="sec_vault_kicker">04 / RADICAL SECURITY &amp; OWNERSHIP</div>
-          <h2 class="sec-h2" style="margin-bottom: 16px;" data-i18n="sec_vault_title">Only absolute safety lets you be completely honest.</h2>
-          <p class="hero-sub" style="margin: 0; text-align: left;" data-i18n="sec_vault_body">
-            You cannot search for inner truth if a corporation sits between you and your diary. keklist is engineered so nobody — not even its creator — can ever read a single word.
-          </p>
-          <a class="github-pill" href="{GITHUB_URL}" target="_blank" rel="noopener">
-            {GITHUB_ICON_SVG}
-            <span data-i18n="sec_github_btn">Inspect source on GitHub ↗</span>
+    <!-- 01 Awareness: Living Canvas / Auto Gallery -->
+    <section class="chapter chapter--flip" style="--accent: #34D399; --stage-glow: rgba(52, 211, 153, 0.16);">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <div class="chapter-kicker" data-i18n="ch_awareness_tag">01 / AWARENESS · LIVING CANVAS</div>
+          <h2 class="chapter-h2" data-i18n="ch_awareness_title">Watch every day breathe in full context.</h2>
+          <p class="chapter-p" data-i18n="ch_awareness_body">Your camera roll photos and videos gently gather beside your thoughts automatically — turning fragmented moments into a living panorama you can zoom with a pinch.</p>
+        </div>
+        <div class="chapter-visual">
+          <div class="spotlight-stage">
+            <div class="phone">
+              <div class="phone-inner">
+                <video autoplay muted loop playsinline poster="assets/screens/gallery.webp">
+                  <source src="assets/videos/gallery.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Emotional Intelligence: Emotions Vocabulary -->
+    <section class="chapter" style="--accent: #A78BFA; --stage-glow: rgba(124, 92, 255, 0.22);">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <div class="chapter-kicker" data-i18n="ch_eq_tag">02 / EMOTIONAL INTELLIGENCE</div>
+          <h2 class="chapter-h2" data-i18n="ch_eq_title">Precision of feeling expands the mind.</h2>
+          <p class="chapter-p" data-i18n="ch_eq_body">Choose from 40+ distinct emotional shades — calm, inspired, proud, nostalgic, anxious — or invent your own tags with any emoji. The finer your vocabulary, the clearer your thinking.</p>
+          <div class="chapter-chips">
+            <span class="g-chip">✨ Inspired</span>
+            <span class="g-chip">😌 Calm</span>
+            <span class="g-chip">💪 Proud</span>
+            <span class="g-chip">🙏 Grateful</span>
+            <span class="g-chip">+ Custom</span>
+          </div>
+        </div>
+        <div class="chapter-visual">
+          <div class="spotlight-stage">
+            <div class="phone">
+              <div class="phone-inner">
+                <img src="assets/screens/emotions.webp" alt="Emotion vocabulary" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Emotional Intelligence: Voice & Video Circles -->
+    <section class="chapter chapter--flip" style="--accent: #FB7185; --stage-glow: rgba(251, 113, 133, 0.19);">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <div class="chapter-kicker" data-i18n="ch_voice_tag">02 / EMOTIONAL INTELLIGENCE · RAW SIGNAL</div>
+          <h2 class="chapter-h2" data-i18n="ch_voice_title">Say it aloud. Film a circle.</h2>
+          <p class="chapter-p" data-i18n="ch_voice_body">Typing filters and edits what you really feel. Hold to record unfiltered voice intonation or a quick video circle — capturing honest truth before your mind rationalizes it.</p>
+        </div>
+        <div class="chapter-visual">
+          <div class="spotlight-stage">
+            <div class="phone">
+              <div class="phone-inner">
+                <video autoplay muted loop playsinline poster="assets/screens/voice.webp">
+                  <source src="assets/videos/circles.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Search for Truth: Calendar & Reflections -->
+    <section class="chapter" style="--accent: #FBBF24; --stage-glow: rgba(251, 191, 36, 0.16);">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <div class="chapter-kicker" data-i18n="ch_truth_tag">03 / SEARCH FOR TRUTH · ROOT CAUSES</div>
+          <h2 class="chapter-h2" data-i18n="ch_truth_title">Return to any day — and ask why it really happened.</h2>
+          <p class="chapter-p" data-i18n="ch_truth_body">Scroll across years, search by emotion or keyword, and attach threaded reflections weeks later. Perspective turns raw emotion into genuine insight about your true triggers.</p>
+        </div>
+        <div class="chapter-visual">
+          <div class="spotlight-stage">
+            <div class="phone">
+              <div class="phone-inner">
+                <img src="assets/screens/calendar.webp" alt="Calendar &amp; reflections" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Deep Reflection: Laptop / iPad Mirror -->
+    <section class="chapter chapter--flip" style="--accent: #38BDF8; --stage-glow: rgba(56, 189, 248, 0.17);">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <div class="chapter-kicker" data-i18n="ch_desktop_tag">03 / DEEP REFLECTION · PHONE AS SERVER</div>
+          <h2 class="chapter-h2" data-i18n="ch_desktop_title">Think deeply on a full keyboard. Your phone stays the server.</h2>
+          <p class="chapter-p" data-i18n="ch_desktop_body">Turn on local Wi-Fi access and open keklist full-screen in your laptop browser — or write on iPad. Deep long-form inquiry with zero cloud servers in between.</p>
+        </div>
+        <div class="chapter-visual">
+          <div class="spotlight-stage" style="padding: 24px;">
+            <div class="ipad-frame">
+              <img src="assets/screens/ipad_en.webp" alt="keklist on iPad and desktop browser" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Radical Security Vault -->
+    <section id="security" class="security-section">
+      <div class="wrap">
+        <div class="security-top">
+          <div>
+            <div class="sec-kicker" style="color: #34D399;" data-i18n="sec_vault_kicker">04 / RADICAL SECURITY &amp; OWNERSHIP</div>
+            <h2 class="sec-h2" style="margin-bottom: 16px;" data-i18n="sec_vault_title">Only absolute safety lets you be completely honest.</h2>
+            <p class="chapter-p" data-i18n="sec_vault_body">You cannot search for inner truth if a corporation sits between you and your diary. keklist is engineered so nobody — not even its creator — can ever read a single word.</p>
+            <a class="github-btn" href="{GITHUB_URL}" target="_blank" rel="noopener">
+              {GITHUB_ICON_SVG}
+              <span data-i18n="sec_github_btn">Inspect source on GitHub ↗</span>
+            </a>
+          </div>
+          <div class="spotlight-stage" style="--stage-glow: rgba(52,211,153,0.22);">
+            <div class="phone" style="width: 246px;">
+              <div class="phone-inner">
+                <img src="assets/screens/privacy.webp" alt="On-device privacy settings" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-proof-grid">
+          <div class="proof-card">
+            <div class="proof-num">01 / OPEN-SOURCE</div>
+            <h4 data-i18n="sec_p1_title">Open-Source Code</h4>
+            <p data-i18n="sec_p1_body">The source code is public on GitHub. Don’t take promises on faith — verify yourself that nothing ever leaves your device.</p>
+          </div>
+          <div class="proof-card">
+            <div class="proof-num">02 / 100% OFFLINE</div>
+            <h4 data-i18n="sec_p2_title">100% Offline · No Internet</h4>
+            <p data-i18n="sec_p2_body">Works completely autonomously even in airplane mode. No accounts, no cloud sync, no hidden telemetry on your thoughts.</p>
+          </div>
+          <div class="proof-card">
+            <div class="proof-num">03 / ENCRYPTED</div>
+            <h4 data-i18n="sec_p3_title">Encrypted on Your Device</h4>
+            <p data-i18n="sec_p3_body">Your memories live locally in protected on-device storage — sealed behind your phone’s own hardware security.</p>
+          </div>
+          <div class="proof-card">
+            <div class="proof-num">04 / OWNERSHIP</div>
+            <h4 data-i18n="sec_p4_title">Your Data, Your Responsibility</h4>
+            <p data-i18n="sec_p4_body">True sovereignty means full control. Export or import your entire archive anytime — you decide where backups live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing CTA -->
+  <section id="download" class="closing">
+    <div class="wrap closing-grid">
+      <div>
+        <div class="chapter-kicker" style="--accent: #C4B5FD;" data-i18n="cta_eyebrow">FREE · OPEN-SOURCE · ZERO ACCOUNTS</div>
+        <h2 data-i18n="cta_title">Step back. Breathe. Know yourself.</h2>
+        <p data-i18n="cta_sub">Point your phone camera at a code to install keklist — private, encrypted, and yours from the very first tap.</p>
+        <div class="mobile-ctas" style="margin-top: 26px;">
+          <a class="m-btn m-btn--ios" href="{IOS_URL}" target="_blank" rel="noopener">
+            {APPLE_ICON_SVG}
+            <span data-i18n="btn_ios">Download on App Store</span>
+          </a>
+          <a class="m-btn m-btn--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
+            {PLAY_ICON_SVG}
+            <span data-i18n="btn_android">Get it on Google Play</span>
           </a>
         </div>
-        <div class="ipad-glass">
-          <img src="assets/screens/ipad_en.webp" alt="keklist on iPad and desktop browser" loading="lazy" />
-        </div>
       </div>
 
-      <div class="hairline-grid">
-        <div class="h-cell">
-          <div class="h-num">01 / OPEN-SOURCE</div>
-          <div class="h-title" data-i18n="sec_p1_title">Open-Source Code</div>
-          <div class="h-body" data-i18n="sec_p1_body">The source code is public on GitHub. Don’t take promises on faith — verify yourself that nothing ever leaves your device.</div>
+      <div class="qr-bar-desktop">
+        <div class="qr-bar">
+          <div class="qr-bar-head">
+            <span class="k" data-i18n="qr_heading">Scan with your phone</span>
+            <span class="h" data-i18n="qr_click_hint">Scan or click to open</span>
+          </div>
+          <div class="qr-bar-grid">
+            <a class="qr-tile" href="{IOS_URL}" target="_blank" rel="noopener">
+              <div class="qr-reticle">{qr_ios}</div>
+              <div>
+                <div class="qr-tile-plat">{APPLE_ICON_SVG}<span>iOS</span></div>
+                <div class="qr-tile-name" data-i18n="qr_ios_title">App Store</div>
+                <div class="qr-tile-sub" data-i18n="qr_ios_sub">iPhone &amp; iPad</div>
+              </div>
+            </a>
+            <a class="qr-tile qr-tile--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
+              <div class="qr-reticle">{qr_android}</div>
+              <div>
+                <div class="qr-tile-plat">{PLAY_ICON_SVG}<span>Android</span></div>
+                <div class="qr-tile-name" data-i18n="qr_android_title">Google Play</div>
+                <div class="qr-tile-sub" data-i18n="qr_android_sub">Android</div>
+              </div>
+            </a>
+          </div>
         </div>
-        <div class="h-cell">
-          <div class="h-num">02 / 100% OFFLINE</div>
-          <div class="h-title" data-i18n="sec_p2_title">100% Offline · No Internet</div>
-          <div class="h-body" data-i18n="sec_p2_body">Works completely autonomously even in airplane mode. No accounts, no cloud sync, no hidden telemetry on your thoughts.</div>
-        </div>
-        <div class="h-cell">
-          <div class="h-num">03 / ENCRYPTED</div>
-          <div class="h-title" data-i18n="sec_p3_title">Encrypted on Your Device</div>
-          <div class="h-body" data-i18n="sec_p3_body">Your memories live locally in protected on-device storage — sealed behind your phone’s own hardware security.</div>
-        </div>
-        <div class="h-cell">
-          <div class="h-num">04 / OWNERSHIP</div>
-          <div class="h-title" data-i18n="sec_p4_title">Your Data, Your Responsibility</div>
-          <div class="h-body" data-i18n="sec_p4_body">True sovereignty means full control. Export or import your entire archive anytime — you decide where backups live.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Closing Gallery CTA -->
-  <section id="download" class="closing">
-    <div class="wrap">
-      <div class="hero-meta" data-i18n="cta_eyebrow">FREE · OPEN-SOURCE · ZERO ACCOUNTS</div>
-      <h2 data-i18n="cta_title">Step back. Breathe. Know yourself.</h2>
-      <p data-i18n="cta_sub">Point your phone camera at a code to install keklist — private, encrypted, and yours from the very first tap.</p>
-
-      <div class="closing-qr-row">
-        <a class="qr-monolith" href="{IOS_URL}" target="_blank" rel="noopener">
-          <div class="reticle-wrap"><div class="qr-square">{qr_ios}</div></div>
-          <div class="qr-plat-row">{APPLE_ICON_SVG}<span data-i18n="qr_ios_title">App Store</span></div>
-          <div class="qr-sub-line" data-i18n="qr_ios_sub">iPhone &amp; iPad</div>
-          <div class="qr-scan-tag" data-i18n="qr_click_hint">Scan or click to open</div>
-        </a>
-        <a class="qr-monolith qr-monolith--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
-          <div class="reticle-wrap"><div class="qr-square">{qr_android}</div></div>
-          <div class="qr-plat-row">{PLAY_ICON_SVG}<span data-i18n="qr_android_title">Google Play</span></div>
-          <div class="qr-sub-line" data-i18n="qr_android_sub">Android</div>
-          <div class="qr-scan-tag" data-i18n="qr_click_hint">Scan or click to open</div>
-        </a>
-      </div>
-
-      <div class="mobile-ctas" style="margin-bottom: 0;">
-        <a class="m-btn m-btn--ios" href="{IOS_URL}" target="_blank" rel="noopener">
-          {APPLE_ICON_SVG}
-          <span data-i18n="btn_ios">Download on App Store</span>
-        </a>
-        <a class="m-btn m-btn--android" href="{ANDROID_URL}" target="_blank" rel="noopener">
-          {PLAY_ICON_SVG}
-          <span data-i18n="btn_android">Get it on Google Play</span>
-        </a>
       </div>
     </div>
   </section>
@@ -1159,29 +1326,6 @@ def build_html() -> str:
       }});
 
       applyLang(detectLang(), false);
-
-      // Interactive principle timeline
-      const steps = document.querySelectorAll('.t-step');
-      const panels = document.querySelectorAll('.stage-panel');
-      steps.forEach(step => {{
-        step.addEventListener('click', () => {{
-          const key = step.dataset.step;
-          steps.forEach(s => {{
-            const on = s === step;
-            s.classList.toggle('is-active', on);
-            s.setAttribute('aria-selected', on ? 'true' : 'false');
-          }});
-          panels.forEach(p => {{
-            const on = p.dataset.panel === key;
-            p.classList.toggle('is-active', on);
-            const v = p.querySelector('video');
-            if (v) {{
-              if (on) v.play().catch(() => {{}});
-              else v.pause();
-            }}
-          }});
-        }});
-      }});
     }})();
   </script>
 </body>
@@ -1192,7 +1336,7 @@ def build_html() -> str:
 def main() -> None:
     out = ROOT / "index.html"
     out.write_text(build_html(), encoding="utf-8")
-    print(f"✓ Built production {out} ({out.stat().st_size:,} bytes)")
+    print(f"✓ Built production 2A Spotlight {out} ({out.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
